@@ -86,7 +86,11 @@
 .star { color: var(--star); font-size: 15px; }
 .conf-card__desc { font: 400 16px/1.45 var(--font-text); color: var(--ink); margin: 8px 0 0; }
 .countdown { margin-top: 12px; display: grid; gap: 2px; }
-.countdown__num { font: 500 26px/1.1 var(--font-mono); letter-spacing: -0.02em; color: var(--ink); }
+.countdown__num { font: 500 30px/1.1 var(--font-mono); letter-spacing: -0.02em; color: var(--ink); }
+.countdown--urgent .countdown__num { color: var(--rank-a); }
+.countdown--warning .countdown__num { color: var(--rank-b); }
+.countdown--attention .countdown__num { color: #e0b341; }
+.countdown--normal .countdown__num { color: var(--ink); }
 .countdown__label { font-size: 13px; color: var(--muted); }
 .countdown--past .countdown__num { font: 500 18px/1.3 var(--font-text); }
 .deadlines { list-style: none; margin: 16px 0 0; padding: 0; }
@@ -180,4 +184,62 @@
   .expand { min-height: 44px; }
   .page-head__row { align-items: flex-start; }
   .head-nearest { width: 100%; }
+}
+
+/* ---------- 阶段状态徽章 ---------- */
+.phase { margin-left: auto; font: 500 12px var(--font-text); padding: 4px 10px; border-radius: var(--r-sm); white-space: nowrap; }
+.phase--submit { background: color-mix(in oklab, var(--p-accent) 18%, transparent); color: var(--p-accent); }
+.phase--rebuttal { background: color-mix(in oklab, var(--rank-b) 22%, transparent); color: var(--rank-b); }
+.phase--notice { background: color-mix(in oklab, var(--rank-c) 18%, transparent); color: var(--rank-c); }
+.phase--conf { background: color-mix(in oklab, #5b9dd9 20%, transparent); color: #8fb8e8; }
+.phase--tbd { background: color-mix(in oklab, var(--ink) 10%, transparent); color: var(--muted); }
+
+/* ---------- 卡片可点击 ---------- */
+.conf-card { cursor: pointer; transition: transform 150ms var(--ease), border-color 150ms var(--ease); }
+.conf-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.conf-card:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.conf-card__more { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.conf-card:hover .conf-card__more { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .conf-card { transition: none; } .conf-card:hover { transform: none; } }
+
+/* ---------- 详情弹窗 ---------- */
+.conf-dialog { border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); padding: 0; max-width: 640px; width: calc(100% - 48px); }
+.conf-dialog::backdrop { background: rgb(0 0 0 / .6); }
+.conf-dialog__body { padding: 28px; overflow-y: auto; max-height: calc(100svh - 96px); }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.modal-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.modal-title h2 { font: var(--display-weight) 24px/1.2 var(--font-display); margin: 0; letter-spacing: -0.02em; }
+.modal-title .year { color: var(--muted); font-weight: 400; }
+.modal-title .phase { margin-left: 0; }
+.modal-close { flex: none; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; }
+.modal-close:hover { border-color: var(--ink); }
+.modal-desc { font-size: 16px; margin: 12px 0 0; }
+.modal-meta { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.modal-count { margin-top: 16px; }
+.modal-count .countdown__num { font-size: 32px; }
+.modal-sub { font: 500 15px var(--font-text); margin: 24px 0 4px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.tl-item { display: grid; grid-template-columns: 16px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.tl-item.is-next .tl-dot { background: var(--p-accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--p-accent) 25%, transparent); }
+.tl-item.is-past .tl-label, .tl-item.is-past .tl-date { color: var(--muted); }
+.tl-body { display: grid; gap: 2px; }
+.tl-label { font: 500 14px var(--font-text); }
+.tl-date { font-size: 12px; color: var(--muted); }
+.tl-state { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.tl-item.is-next .tl-state { color: var(--p-accent); font-weight: 500; }
+.tl-count { font-size: 14px; }
+.modal-est { margin-top: 20px; padding: 14px 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-md); }
+.modal-est h3 { font: 500 14px var(--font-text); margin: 0 0 6px; }
+.modal-est p { font-size: 14px; margin: 0; }
+.modal-est .muted { font-size: 12px; margin-top: 4px; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.modal-others { margin-top: 20px; }
+.modal-others h3 { font: 500 14px var(--font-text); margin: 0 0 4px; }
+.modal-other { display: grid; grid-template-columns: auto auto 1fr; gap: 10px; align-items: baseline; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line); }
+.disclaimer { font-size: 13px; color: var(--muted); margin: 0 0 16px; max-width: 80ch; }
+@media (max-width: 639px) {
+  .conf-dialog { width: calc(100% - 32px); }
+  .conf-dialog__body { padding: 20px; }
+  .modal-actions .btn { flex: 1; }
 }
