@@ -102,8 +102,15 @@
 .mono.bj { color: var(--ink); }
 .deadline.is-past .deadline__label, .deadline.is-past .mono { color: var(--muted); }
 .deadline.is-past .mono.bj { color: var(--muted); }
-.conf-card__foot { margin-top: 12px; display: flex; align-items: flex-start; gap: 12px; }
+.conf-card__foot { margin-top: 10px; display: flex; justify-content: flex-end; }
 .conf-card__meta { font-size: 13px; color: var(--muted); margin: 0; flex: 1; }
+.conf-link { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--muted); }
+.conf-link:hover { color: var(--p-accent); border-color: var(--p-accent); }
+.conf-link svg { width: 15px; height: 15px; }
+.conf-when { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 5px; }
+.conf-when__date { display: flex; align-items: center; gap: 7px; font: 500 14px var(--font-text); color: var(--ink); }
+.conf-when__place { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.conf-when svg { width: 15px; height: 15px; flex: none; }
 .expand { flex: none; min-height: 32px; padding: 0 10px; border: 1px solid var(--line-strong);
   border-radius: var(--r-sm); background: transparent; color: var(--ink);
   font: 400 13px var(--font-text); cursor: pointer; }
@@ -158,9 +165,6 @@ main > section.section--util > .wrap { height: auto; }
 
 /* 声明 moment：11 个汉字 + CFP，kit 的 13ch/180px 会折成四行 */
 .mo-la__type { font-size: clamp(40px, 8vw, 116px); max-width: none; }
-
-/* 期刊亮带：卡片用带底色而非第四种 ground */
-#journals { --card: var(--p-inv-bg); }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1024px) {

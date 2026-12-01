@@ -89,12 +89,19 @@ function confCard(conf, next, now, wide) {
   const count = next
     ? `<div class="countdown countdown--${urgency(next.event.date - now)}"><span class="countdown__num mono" data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
+  const link = ed.link
+    ? `<a class="conf-link" href="${esc(ed.link)}" target="_blank" rel="noopener" aria-label="${esc(conf.title)} 官网" title="官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>`
+    : "";
+  const cal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+  const when = `<div class="conf-when"><span class="conf-when__date">${cal}${esc(ed.date)}</span>${ed.place ? `<span class="conf-when__place">${pin}${esc(ed.place)}</span>` : ""}</div>`;
   return `<article class="card conf-card ${wide ? "span-6" : "span-4"}" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
-    <div class="conf-card__head">${badge(conf.ccf)}${starEl(conf.star)}<h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}</div>
+    <div class="conf-card__head">${badge(conf.ccf)}${starEl(conf.star)}<h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}${link}</div>
     <p class="conf-card__desc">${esc(conf.description)}</p>
     ${count}
     <ul class="deadlines">${events.map((ev) => deadlineLi(ev, now)).join("")}</ul>
-    <div class="conf-card__foot"><p class="conf-card__meta">${esc(ed.date)}${ed.place ? " · " + esc(ed.place) : ""}</p><span class="conf-card__more">详情 →</span></div>
+    ${when}
+    <div class="conf-card__foot"><span class="conf-card__more">详情 →</span></div>
   </article>`;
 }
 
@@ -246,6 +253,7 @@ function bindFilters() {
   bindToggle("#upcoming-toggle", "upcomingOnly");
   $("#conf-search").addEventListener("input", (e) => { state.query = e.target.value; renderConfs(); });
   $("#conf-grid").addEventListener("click", (e) => {
+    if (e.target.closest(".conf-link")) return; // 官网外链直接跳转，不开弹窗
     const card = e.target.closest("[data-conf]");
     if (card) openConf(card.dataset.conf);
   });
