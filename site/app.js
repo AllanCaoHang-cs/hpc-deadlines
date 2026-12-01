@@ -1,9 +1,14 @@
-import { deadlineToUTC, beijingString, editionEvents, nextDeadline, filterConfs, latestEdition, buildICS, urgency, confPhase, estimateNext, buildICSForConf, parseConfStart } from "./logic.js";
+import { beijingString, editionEvents, nextDeadline, filterConfs, latestEdition, buildICS, urgency, confPhase, estimateNext, buildICSForConf, parseConfStart, fmtConfDateCN } from "./logic.js";
 
-const state = { data: null, ccf: "all", starOnly: false, upcomingOnly: false, query: "" };
+const state = { data: null, ccf: "all", starOnly: false, upcomingOnly: false, favOnly: false, query: "", sort: "time", jsort: "rank" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const p2 = (n) => String(n).padStart(2, "0");
+const RANK_ORD = { A: 0, B: 1, C: 2 };
+const WEBCAL = "webcal://allancaohang-cs.github.io/hpc-deadlines/hpc-deadlines.ics";
 
-// 主题：日间 / 夜间 / 跟随系统，localStorage 持久化
+// ---------- 主题 ----------
 const THEME_KEY = "hpcddl-theme";
 let themeMode = "system";
 try { themeMode = localStorage.getItem(THEME_KEY) || "system"; } catch (e) {}
@@ -21,67 +26,52 @@ document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click
   try { localStorage.setItem(THEME_KEY, themeMode); } catch (e) {}
   applyTheme();
 }));
-const $ = (s, el = document) => el.querySelector(s);
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const p2 = (n) => String(n).padStart(2, "0");
 
-function fmtAoE(raw) {
-  const [d, t] = raw.split(" ");
-  return `${d} ${t.slice(0, 5)} AoE`;
+// ---------- 收藏 ----------
+const FAV_KEY = "hpcddl-favs";
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]")); } catch (e) {}
+const isFav = (id) => favs.has(id);
+function toggleFav(id) {
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (e) {}
 }
-function fmtBJ(date, raw) {
-  const bj = beijingString(date);
-  const [d, t] = raw.split(" ");
-  return bj.slice(0, 10) === d ? `北京 ${bj.slice(5)}` : `北京 ${bj}`;
+function favBtn(id) {
+  const on = isFav(id);
+  return `<button class="fav-btn${on ? " is-fav" : ""}" type="button" data-fav="${id}" aria-pressed="${on}" aria-label="${on ? "取消收藏" : "收藏"}" title="${on ? "取消收藏" : "收藏"}"><svg viewBox="0 0 24 24" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>`;
 }
-// 卡片与页头共用秒级动态倒计时
+
+// ---------- 格式化 ----------
+function fmtAoE(raw) { const [d, t] = raw.split(" "); return `${d} ${t.slice(0, 5)} AoE`; }
+function fmtBJ(date, raw) { const bj = beijingString(date); const [d] = raw.split(" "); return bj.slice(0, 10) === d ? `北京 ${bj.slice(5)}` : `北京 ${bj}`; }
 function fmtCountdown(ms) {
   if (ms <= 0) return "00:00:00";
-  const s = Math.floor(ms / 1000);
-  const d = Math.floor(s / 86400);
-  const h = Math.floor((s % 86400) / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  const sec = s % 60;
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   return d > 0 ? `${d} 天 ${p2(h)}:${p2(m)}:${p2(sec)}` : `${p2(h)}:${p2(m)}:${p2(sec)}`;
 }
-// 列表卡片用小时粒度（降低刷新负载）；页头与弹窗用秒级
 function fmtHour(ms) {
   if (ms <= 0) return "已截稿";
-  const s = Math.floor(ms / 1000);
-  const d = Math.floor(s / 86400);
-  const h = Math.floor((s % 86400) / 3600);
-  const m = Math.floor((s % 3600) / 60);
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
   if (d > 0) return `${d} 天 ${h} 时`;
   if (h > 0) return `${h} 时`;
   return `${m} 分`;
 }
-function badge(ccf) {
-  return `<span class="badge badge--${ccf.toLowerCase()}"><i aria-hidden="true"></i>CCF ${ccf}</span>`;
-}
-function starEl(star) {
-  return star ? '<span class="star" role="img" aria-label="组内重点关注">★</span>' : "";
-}
+function badge(ccf) { return `<span class="badge badge--${ccf.toLowerCase()}"><i aria-hidden="true"></i>CCF ${ccf}</span>`; }
+function starEl(star) { return star ? '<span class="star" role="img" aria-label="组内重点关注">★</span>' : ""; }
+const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
+const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
-// 卡片展示的截稿事件（不含录用通知）
-function cardEvents(edition) {
-  return editionEvents(edition).filter((ev) => ev.key !== "decision_deadline");
-}
-
+function cardEvents(edition) { return editionEvents(edition).filter((ev) => ev.key !== "decision_deadline"); }
 function deadlineLi(ev, now) {
   const past = ev.date <= now;
   const comment = ev.comment ? ` <span class="deadline__comment">· ${esc(ev.comment)}</span>` : "";
-  return `<li class="deadline${past ? " is-past" : ""}">
-    <span class="deadline__label">${ev.label}${comment}</span>
-    <span class="deadline__times"><span class="mono">${fmtAoE(ev.raw)}</span><span class="mono bj">${fmtBJ(ev.date, ev.raw)}</span></span>
-  </li>`;
+  return `<li class="deadline${past ? " is-past" : ""}"><span class="deadline__label">${ev.label}${comment}</span><span class="deadline__times"><span class="mono">${fmtAoE(ev.raw)}</span><span class="mono bj">${fmtBJ(ev.date, ev.raw)}</span></span></li>`;
 }
-
 const PHASE_CLASS = { abstract_deadline: "submit", deadline: "submit", rebuttal_deadline: "rebuttal", decision_deadline: "notice", conference: "conf", tbd: "tbd" };
-function phaseBadge(conf, now) {
-  const ph = confPhase(conf, now);
-  return `<span class="phase phase--${PHASE_CLASS[ph.key]}">${ph.label}</span>`;
-}
+function phaseBadge(conf, now) { const ph = confPhase(conf, now); return `<span class="phase phase--${PHASE_CLASS[ph.key]}">${ph.label}</span>`; }
 
+// ---------- 会议卡片 ----------
 function confCard(conf, next, now, wide) {
   const ed = next ? next.edition : latestEdition(conf);
   const events = cardEvents(ed).slice(0, 3);
@@ -89,14 +79,10 @@ function confCard(conf, next, now, wide) {
   const count = next
     ? `<div class="countdown countdown--${urgency(next.event.date - now)}"><span class="countdown__num mono" data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
-  const link = ed.link
-    ? `<a class="conf-link" href="${esc(ed.link)}" target="_blank" rel="noopener" aria-label="${esc(conf.title)} 官网" title="官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></a>`
-    : "";
-  const cal = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
-  const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-  const when = `<div class="conf-when"><span class="conf-when__date">${cal}${esc(ed.date)}</span>${ed.place ? `<span class="conf-when__place">${pin}${esc(ed.place)}</span>` : ""}</div>`;
+  const link = ed.link ? `<a class="conf-link" href="${esc(ed.link)}" target="_blank" rel="noopener" aria-label="${esc(conf.title)} 官网" title="官网">${LINK_ICON}</a>` : "";
+  const when = `<div class="conf-when"><span class="conf-when__date" title="${esc(ed.date)}">${CAL_ICON}${esc(fmtConfDateCN(ed.date))}</span>${ed.place ? `<span class="conf-when__place">${PIN_ICON}${esc(ed.place)}</span>` : ""}</div>`;
   return `<article class="card conf-card ${wide ? "span-6" : "span-4"}" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
-    <div class="conf-card__head">${badge(conf.ccf)}${starEl(conf.star)}<h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}${link}</div>
+    <div class="conf-card__head">${badge(conf.ccf)}${starEl(conf.star)}<h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}${favBtn(conf.id)}${link}</div>
     <p class="conf-card__desc">${esc(conf.description)}</p>
     ${count}
     <ul class="deadlines">${events.map((ev) => deadlineLi(ev, now)).join("")}</ul>
@@ -104,41 +90,51 @@ function confCard(conf, next, now, wide) {
     <div class="conf-card__foot"><span class="conf-card__more">详情 →</span></div>
   </article>`;
 }
-
+const timeKey = (row) => (row.next ? row.next.event.date.getTime() : Infinity);
+function sortRows(rows) {
+  const r = [...rows];
+  if (state.sort === "rank") r.sort((a, b) => (RANK_ORD[a.conf.ccf] - RANK_ORD[b.conf.ccf]) || timeKey(a) - timeKey(b));
+  else if (state.sort === "fav") r.sort((a, b) => (isFav(b.conf.id) - isFav(a.conf.id)) || timeKey(a) - timeKey(b));
+  else if (state.sort === "name") r.sort((a, b) => a.conf.title.localeCompare(b.conf.title));
+  return r;
+}
 function renderConfs() {
   const now = new Date();
-  const rows = filterConfs(state.data.conferences, state, now);
-  const grid = $("#conf-grid");
-  grid.innerHTML = rows.length
+  let rows = filterConfs(state.data.conferences, state, now);
+  if (state.favOnly) rows = rows.filter((r) => isFav(r.conf.id));
+  rows = sortRows(rows);
+  $("#conf-grid").innerHTML = rows.length
     ? rows.map(({ conf, next }, i) => confCard(conf, next, now, i >= 9 && rows.length === 11)).join("")
     : '<p class="empty-note">没有符合条件的会议。</p>';
 }
 
+// ---------- 期刊卡片 ----------
+function sortedJournals() {
+  const js = [...state.data.journals];
+  if (state.jsort === "rank") js.sort((a, b) => RANK_ORD[a.ccf] - RANK_ORD[b.ccf]);
+  else if (state.jsort === "zone") js.sort((a, b) => a.cas2025.zone - b.cas2025.zone);
+  else if (state.jsort === "fav") js.sort((a, b) => isFav(b.id) - isFav(a.id));
+  else if (state.jsort === "name") js.sort((a, b) => a.title.localeCompare(b.title));
+  return js;
+}
 function renderJournals() {
-  const grid = $("#journal-grid");
-  grid.innerHTML = state.data.journals.map((j, i) => `
-    <article class="card journal-card ${i >= 3 ? "span-6" : "span-4"}">
-      <div class="conf-card__head">${badge(j.ccf)}${starEl(j.star)}<h3>${esc(j.title)}</h3>
-        <a class="link conf-card__site" href="${esc(j.link)}" target="_blank" rel="noopener">官网</a></div>
+  $("#journal-grid").innerHTML = sortedJournals().map((j, i) => `
+    <article class="card journal-card ${i >= 3 ? "span-6" : "span-4"}" data-journal="${j.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(j.title)} 详情">
+      <div class="conf-card__head">${badge(j.ccf)}${starEl(j.star)}<h3>${esc(j.title)}</h3>${favBtn(j.id)}<a class="conf-link" href="${esc(j.link)}" target="_blank" rel="noopener" aria-label="${esc(j.title)} 官网" title="官网">${LINK_ICON}</a></div>
       <p class="conf-card__desc">${esc(j.description)}</p>
       <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
       <p class="journal-meta">IF ${j.if} · ${esc(j.publisher)} · 滚动投稿，无固定截稿日</p>
     </article>`).join("");
 }
 
+// ---------- 日历导出 ----------
 function downloadICS(ics, name) {
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-  const a = document.createElement("a");
-  a.href = url; a.download = name; a.click();
+  const a = document.createElement("a"); a.href = url; a.download = name; a.click();
   URL.revokeObjectURL(url);
 }
 
-function googleCalUrl(conf, ed, ev) {
-  const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const text = `${conf.title} '${String(ed.year).slice(2)} ${ev.label}`;
-  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(text)}&dates=${stamp(ev.date)}/${stamp(new Date(ev.date.getTime() + 3600000))}&details=${encodeURIComponent(conf.description)}`;
-}
-
+// ---------- 会议详情弹窗 ----------
 function openConf(id) {
   const conf = state.data.conferences.find((c) => c.id === id);
   if (!conf) return;
@@ -152,10 +148,9 @@ function openConf(id) {
   pts.sort((a, b) => a.date - b.date);
   const nextIdx = pts.findIndex((p) => p.date > now);
   const tl = pts.map((p, i) => {
-    const past = p.date <= now;
-    const isNext = i === nextIdx;
+    const past = p.date <= now, isNext = i === nextIdx;
     const stateTxt = past ? "已过" : isNext ? `<span class="mono tl-count" data-countdown="${p.date.toISOString()}">${fmtCountdown(p.date - now)}</span>` : "未到";
-    const dateStr = p.key === "conference" ? esc(p.raw) : `${fmtAoE(p.raw)} · ${fmtBJ(p.date, p.raw)}`;
+    const dateStr = p.key === "conference" ? `${fmtConfDateCN(p.raw)}（${esc(p.raw)}）` : `${fmtAoE(p.raw)} · ${fmtBJ(p.date, p.raw)}`;
     return `<li class="tl-item${past ? " is-past" : ""}${isNext ? " is-next" : ""}"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="tl-label">${esc(p.label)}</span><span class="tl-date mono">${dateStr}</span></div><span class="tl-state">${stateTxt}</span></li>`;
   }).join("");
   const est = estimateNext(conf);
@@ -165,11 +160,13 @@ function openConf(id) {
   const countHtml = next
     ? `<div class="countdown countdown--${urgency(next.event.date - now)} modal-count"><span class="countdown__num mono" data-countdown="${next.event.date.toISOString()}">${fmtCountdown(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past modal-count"><span class="countdown__num">本届已截稿</span></div>`;
-  const actions = `<div class="modal-actions"><button class="btn btn--secondary" type="button" id="modal-ics">导出 .ics</button>${next ? `<a class="btn btn--secondary" href="${googleCalUrl(conf, ed, next.event)}" target="_blank" rel="noopener">加入 Google 日历</a>` : ""}${ed.link ? `<a class="btn btn--secondary" href="${esc(ed.link)}" target="_blank" rel="noopener">会议官网</a>` : ""}</div>`;
+  const introHtml = conf.intro ? `<p class="modal-intro">${esc(conf.intro)}</p>` : "";
+  const actions = `<div class="modal-actions"><button class="btn btn--secondary" type="button" id="modal-ics">下载 .ics（苹果/安卓）</button><a class="btn btn--secondary" href="${WEBCAL}">订阅日历</a>${ed.link ? `<a class="btn btn--secondary" href="${esc(ed.link)}" target="_blank" rel="noopener">会议官网</a>` : ""}</div><p class="modal-calhint muted">苹果日历可点“订阅日历”自动更新；安卓下载 .ics 导入。</p>`;
   $("#conf-dialog-body").innerHTML = `
     <div class="modal-head"><div class="modal-title">${badge(conf.ccf)}${starEl(conf.star)}<h2>${esc(conf.title)} <span class="year">'${String(ed.year).slice(2)}</span></h2><span class="phase phase--${PHASE_CLASS[ph.key]}">${ph.label}</span></div><button class="modal-close" type="button" aria-label="关闭">×</button></div>
     <p class="modal-desc">${esc(conf.description)}</p>
-    <p class="modal-meta">${esc(ed.date)}${ed.place ? " · " + esc(ed.place) : ""}</p>
+    ${introHtml}
+    <p class="modal-meta">${esc(fmtConfDateCN(ed.date))}（${esc(ed.date)}）${ed.place ? " · " + esc(ed.place) : ""}</p>
     ${countHtml}
     <h3 class="modal-sub">截稿时间线</h3>
     <ol class="timeline">${tl}</ol>
@@ -182,29 +179,64 @@ function openConf(id) {
   $(".modal-close", dlg).addEventListener("click", () => dlg.close());
 }
 
+// ---------- 期刊详情弹窗 ----------
+function openJournal(id) {
+  const j = state.data.journals.find((x) => x.id === id);
+  if (!j) return;
+  const introHtml = j.intro ? `<p class="modal-intro">${esc(j.intro)}</p>` : "";
+  $("#conf-dialog-body").innerHTML = `
+    <div class="modal-head"><div class="modal-title">${badge(j.ccf)}${starEl(j.star)}<h2>${esc(j.title)}</h2></div><button class="modal-close" type="button" aria-label="关闭">×</button></div>
+    <p class="modal-desc">${esc(j.description)}</p>
+    ${introHtml}
+    <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
+    <p class="modal-meta">IF ${j.if} · ${esc(j.publisher)} · 滚动投稿，无固定截稿日</p>
+    <div class="modal-actions"><a class="btn btn--secondary" href="${esc(j.link)}" target="_blank" rel="noopener">期刊官网</a></div>`;
+  const dlg = $("#conf-dialog");
+  dlg.showModal();
+  $(".modal-close", dlg).addEventListener("click", () => dlg.close());
+}
+
+// ---------- CCF 目录 ----------
+let catalog = null;
+const catState = { q: "", rank: "all", type: "all" };
+function renderCatalog() {
+  if (!catalog) return;
+  const q = catState.q.toLowerCase();
+  let html = "";
+  for (const dom of catalog.domains) {
+    const groups = [];
+    for (const type of ["journals", "conferences"]) {
+      if (catState.type !== "all" && catState.type !== type) continue;
+      for (const rank of ["A", "B", "C"]) {
+        if (catState.rank !== "all" && catState.rank !== rank) continue;
+        const items = (dom[type][rank] || []).filter((it) => !q || (it.abbr || "").toLowerCase().includes(q) || (it.full_name || "").toLowerCase().includes(q));
+        if (items.length) groups.push({ type, rank, items });
+      }
+    }
+    if (!groups.length) continue;
+    html += `<section class="cat-domain"><h3>${esc(dom.name)}</h3>`;
+    for (const g of groups) {
+      html += `<div class="cat-group"><p class="cat-group__label"><span class="badge badge--${g.rank.toLowerCase()}"><i aria-hidden="true"></i>CCF ${g.rank}</span> ${g.type === "journals" ? "期刊" : "会议"} · ${g.items.length} 个</p><table class="cat-table"><thead><tr><th>简称</th><th>全称</th><th>出版社</th><th></th></tr></thead><tbody>`;
+      for (const it of g.items) {
+        html += `<tr><td class="cat-abbr">${esc(it.abbr || "—")}</td><td class="cat-full">${esc(it.full_name)}</td><td class="cat-pub">${esc(it.publisher || "")}</td><td class="cat-link">${it.url ? `<a class="conf-link" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="链接">${LINK_ICON}</a>` : ""}</td></tr>`;
+      }
+      html += `</tbody></table></div>`;
+    }
+    html += `</section>`;
+  }
+  $("#catalog-body").innerHTML = html || '<p class="empty-note">无匹配条目。</p>';
+}
+
+// ---------- 页头最近截稿 ----------
 function renderHead() {
   const now = new Date();
   const all = [];
-  for (const c of state.data.conferences) {
-    for (const ed of c.editions) {
-      for (const ev of cardEvents(ed)) {
-        if (ev.date > now) all.push({ conf: c, ed, ev });
-      }
-    }
-  }
+  for (const c of state.data.conferences) for (const ed of c.editions) for (const ev of cardEvents(ed)) if (ev.date > now) all.push({ conf: c, ed, ev });
   all.sort((a, b) => a.ev.date - b.ev.date);
-  const box = $("#head-nearest");
-  const f = all[0];
-  if (!f) {
-    box.className = "head-nearest head-nearest--none";
-    box.textContent = "暂无未来截稿 · 下届 CFP 发布后自动更新";
-    return;
-  }
+  const box = $("#head-nearest"), f = all[0];
+  if (!f) { box.className = "head-nearest head-nearest--none"; box.textContent = "暂无未来截稿 · 下届 CFP 发布后自动更新"; return; }
   box.className = "head-nearest";
-  box.innerHTML = `
-    <span class="head-nearest__label">最近截稿</span>
-    <span class="head-nearest__conf">${esc(f.conf.title)} '${String(f.ed.year).slice(2)} ${f.ev.label}</span>
-    <span class="head-nearest__count mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span>`;
+  box.innerHTML = `<span class="head-nearest__label">最近截稿</span><span class="head-nearest__conf">${esc(f.conf.title)} '${String(f.ed.year).slice(2)} ${f.ev.label}</span><span class="head-nearest__count mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span>`;
 }
 
 function tick() {
@@ -213,12 +245,10 @@ function tick() {
   document.querySelectorAll("[data-countdown]").forEach((el) => {
     const ms = new Date(el.dataset.countdown) - now;
     if (ms <= 0) expired = true;
-    // reduced motion：只保留天粒度，避免每秒刷新被视为动效
     el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtCountdown(ms);
   });
   if (expired) { renderConfs(); renderHead(); }
 }
-// 卡片小时粒度：每分钟刷新一次，紧迫度配色随之更新
 function tickHour() {
   const now = new Date();
   document.querySelectorAll("[data-countdown-hour]").forEach((el) => {
@@ -228,52 +258,56 @@ function tickHour() {
   });
 }
 
+// ---------- 绑定 ----------
 function bindFilters() {
-  document.querySelectorAll("[data-ccf]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.ccf = btn.dataset.ccf;
-      document.querySelectorAll("[data-ccf]").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      renderConfs();
-    });
-  });
-  const bindToggle = (id, key) => {
-    const btn = $(id);
-    btn.addEventListener("click", () => {
-      state[key] = !state[key];
-      btn.classList.toggle("is-on", state[key]);
-      btn.setAttribute("aria-pressed", String(state[key]));
-      renderConfs();
-    });
-  };
+  document.querySelectorAll("[data-ccf]").forEach((btn) => btn.addEventListener("click", () => {
+    state.ccf = btn.dataset.ccf;
+    document.querySelectorAll("[data-ccf]").forEach((b) => { const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+    renderConfs();
+  }));
+  const bindToggle = (id, key) => { const btn = $(id); btn.addEventListener("click", () => { state[key] = !state[key]; btn.classList.toggle("is-on", state[key]); btn.setAttribute("aria-pressed", String(state[key])); renderConfs(); }); };
   bindToggle("#star-toggle", "starOnly");
   bindToggle("#upcoming-toggle", "upcomingOnly");
+  bindToggle("#fav-toggle", "favOnly");
   $("#conf-search").addEventListener("input", (e) => { state.query = e.target.value; renderConfs(); });
+  $("#conf-sort").addEventListener("change", (e) => { state.sort = e.target.value; renderConfs(); });
+  $("#journal-sort").addEventListener("change", (e) => { state.jsort = e.target.value; renderJournals(); });
   $("#conf-grid").addEventListener("click", (e) => {
-    if (e.target.closest(".conf-link")) return; // 官网外链直接跳转，不开弹窗
-    const card = e.target.closest("[data-conf]");
-    if (card) openConf(card.dataset.conf);
+    const fav = e.target.closest("[data-fav]"); if (fav) { toggleFav(fav.dataset.fav); renderConfs(); return; }
+    if (e.target.closest(".conf-link")) return;
+    const card = e.target.closest("[data-conf]"); if (card) openConf(card.dataset.conf);
   });
   $("#conf-grid").addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-conf]")) {
-      e.preventDefault();
-      openConf(e.target.dataset.conf);
-    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-conf]")) { e.preventDefault(); openConf(e.target.dataset.conf); }
+  });
+  $("#journal-grid").addEventListener("click", (e) => {
+    const fav = e.target.closest("[data-fav]"); if (fav) { toggleFav(fav.dataset.fav); renderJournals(); return; }
+    if (e.target.closest(".conf-link")) return;
+    const card = e.target.closest("[data-journal]"); if (card) openJournal(card.dataset.journal);
+  });
+  $("#journal-grid").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-journal]")) { e.preventDefault(); openJournal(e.target.dataset.journal); }
   });
   $("#export-ics").addEventListener("click", () => downloadICS(buildICS(state.data.conferences), "hpc-deadlines.ics"));
+  // 目录筛选
+  $("#cat-search").addEventListener("input", (e) => { catState.q = e.target.value; renderCatalog(); });
+  document.querySelectorAll("[data-cat-rank]").forEach((b) => b.addEventListener("click", () => {
+    catState.rank = b.dataset.catRank;
+    document.querySelectorAll("[data-cat-rank]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    renderCatalog();
+  }));
+  document.querySelectorAll("[data-cat-type]").forEach((b) => b.addEventListener("click", () => {
+    catState.type = b.dataset.catType;
+    document.querySelectorAll("[data-cat-type]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    renderCatalog();
+  }));
 }
 
-const VIEWS = ["conferences", "journals", "note"];
+const VIEWS = ["conferences", "journals", "catalog", "note"];
 function showView(name) {
   if (!VIEWS.includes(name)) name = "conferences";
   document.querySelectorAll("[data-view-panel]").forEach((p) => { p.hidden = p.dataset.viewPanel !== name; });
-  document.querySelectorAll(".nav__link[data-view]").forEach((a) => {
-    if (a.dataset.view === name) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
+  document.querySelectorAll(".nav__link[data-view]").forEach((a) => { if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
   history.replaceState(null, "", "#" + name);
 }
@@ -283,17 +317,17 @@ async function init() {
   state.data = await res.json();
   const synced = (state.data.upstream.synced_at || "").slice(0, 10);
   $("#sync-line").innerHTML = `数据来源 ccf-deadlines（MIT）${synced ? " · 同步于&nbsp;" + synced : ""}`;
-  renderHead();
-  renderConfs();
-  renderJournals();
-  bindFilters();
-  document.querySelectorAll("[data-view]").forEach((el) => {
-    el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); });
-  });
+  renderHead(); renderConfs(); renderJournals(); bindFilters();
+  fetch("catalog.json").then((r) => r.json()).then((c) => { catalog = c; renderCatalog(); }).catch(() => {});
+  document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); }));
   window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
   showView(location.hash.slice(1) || "conferences");
   const dlg = $("#conf-dialog");
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  // 回到顶部
+  const toTop = $("#to-top");
+  window.addEventListener("scroll", () => toTop.classList.toggle("is-visible", window.scrollY > 600), { passive: true });
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
   setInterval(tick, 1000);
   setInterval(tickHour, 60000);
   tickHour();

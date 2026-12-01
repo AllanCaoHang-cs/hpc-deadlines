@@ -89,17 +89,56 @@ def build(root=ROOT):
         conferences.append({
             "id": v["id"], "title": v["title"], "description": entry.get("description", ""),
             "ccf": v["ccf"], "star": bool(v.get("star")), "editions": editions,
+            "intro": venues.get("intros", {}).get(v["id"], ""),
         })
+    journals = []
+    for j in venues["journals"]:
+        jj = dict(j)
+        jj["intro"] = venues.get("intros", {}).get(j["id"], "")
+        journals.append(jj)
     data = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "upstream": meta,
         "conferences": conferences,
-        "journals": venues["journals"],
+        "journals": journals,
     }
     out = root / "site/data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+    # 完整 CCF 目录（内置数据，MIT）
+    catalog_src = root / "data/ccf-2026.json"
+    if catalog_src.exists():
+        (root / "site/catalog.json").write_text(catalog_src.read_text())
+    # 可订阅日历（全部未来截稿，苹果/安卓/webcal 通用）
+    (root / "site/hpc-deadlines.ics").write_text(build_ics(data))
     return data
+
+
+def build_ics(data):
+    now = datetime.datetime.now(datetime.timezone.utc)
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hpc-deadlines//HPC Group//CN",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:HPC 小组投稿日历",
+             "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D"]
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    for c in data["conferences"]:
+        for ed in c["editions"]:
+            tz = ed.get("timezone", "AoE")
+            for t in ed.get("timeline", []):
+                for key, label in (("abstract_deadline", "摘要截稿"), ("deadline", "全文截稿"), ("rebuttal_deadline", "Rebuttal 截止")):
+                    if key not in t:
+                        continue
+                    dt = parse_deadline(t[key], tz)
+                    if dt <= now:
+                        continue
+                    end = dt + datetime.timedelta(hours=1)
+                    comment = f"（{t['comment']}）" if t.get("comment") else ""
+                    summary = f"{c['title']} '{str(ed['year'])[2:]} {label}{comment}"
+                    uid = f"{c['id']}-{ed['id']}-{key}-{t[key].replace(' ', '')}@hpc-deadlines"
+                    lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}",
+                              f"DTSTART:{dt.strftime('%Y%m%dT%H%M%SZ')}", f"DTEND:{end.strftime('%Y%m%dT%H%M%SZ')}",
+                              f"SUMMARY:{summary}", f"DESCRIPTION:{c['description']}", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines)
 
 
 if __name__ == "__main__":

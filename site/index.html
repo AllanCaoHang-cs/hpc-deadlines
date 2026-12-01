@@ -59,6 +59,7 @@
     <nav class="nav__links" aria-label="主导航">
       <div class="nav__item"><a class="nav__link" href="#conferences" data-view="conferences">会议</a></div>
       <div class="nav__item"><a class="nav__link" href="#journals" data-view="journals">期刊</a></div>
+      <div class="nav__item"><a class="nav__link" href="#catalog" data-view="catalog">目录</a></div>
       <div class="nav__item"><a class="nav__link" href="#note" data-view="note">说明</a></div>
       <div class="nav__item"><a class="nav__link" href="https://github.com/AllanCaoHang-cs/hpc-deadlines" target="_blank" rel="noopener">GitHub</a></div>
     </nav>
@@ -109,6 +110,15 @@
         </div>
         <button class="chip chip--toggle" type="button" id="star-toggle" aria-pressed="false">★ 重点</button>
         <button class="chip chip--toggle" type="button" id="upcoming-toggle" aria-pressed="false">只看未截稿</button>
+        <button class="chip chip--toggle" type="button" id="fav-toggle" aria-pressed="false">♥ 收藏</button>
+        <label class="sort-field"><span class="t-label">排序</span>
+          <select id="conf-sort">
+            <option value="time">按截稿时间</option>
+            <option value="rank">按 CCF 等级</option>
+            <option value="fav">收藏优先</option>
+            <option value="name">按名称</option>
+          </select>
+        </label>
         <button class="btn btn--secondary" type="button" id="export-ics">导出日历</button>
       </div>
       <div class="grid conf-grid" id="conf-grid" data-visual>
@@ -123,8 +133,46 @@
         <h2 id="journal-h">期刊</h2>
         <p class="section-sub">滚动投稿，无固定截稿日。</p>
       </div>
+      <div class="filter-bar">
+        <label class="sort-field"><span class="t-label">排序</span>
+          <select id="journal-sort">
+            <option value="rank">按 CCF 等级</option>
+            <option value="zone">按中科院分区</option>
+            <option value="fav">收藏优先</option>
+            <option value="name">按名称</option>
+          </select>
+        </label>
+      </div>
       <div class="grid journal-grid" id="journal-grid" data-visual></div>
       <p class="t-small muted journal-note">中科院期刊分区表 2025 年 3 月升级版（大类）；IF 为最新 JCR 影响因子。分区以投稿时最新版为准。</p>
+    </div>
+  </section>
+
+  <section class="section section--util" id="catalog" data-view-panel="catalog" hidden aria-labelledby="catalog-h">
+    <div class="wrap">
+      <div class="section-head section-head--sm">
+        <h2 id="catalog-h">CCF 推荐目录</h2>
+        <p class="section-sub">中国计算机学会推荐国际学术会议和期刊目录（2026 年第七版），共 10 个领域。</p>
+      </div>
+      <div class="filter-bar">
+        <div class="search-field">
+          <label class="t-label" for="cat-search">搜索</label>
+          <input id="cat-search" type="search" placeholder="简称或全称" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="类型">
+          <button class="chip is-on" type="button" data-cat-type="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-cat-type="journals" aria-pressed="false">期刊</button>
+          <button class="chip" type="button" data-cat-type="conferences" aria-pressed="false">会议</button>
+        </div>
+        <div class="chips" role="group" aria-label="CCF 等级">
+          <button class="chip is-on" type="button" data-cat-rank="all" aria-pressed="true">全部等级</button>
+          <button class="chip" type="button" data-cat-rank="A" aria-pressed="false">A</button>
+          <button class="chip" type="button" data-cat-rank="B" aria-pressed="false">B</button>
+          <button class="chip" type="button" data-cat-rank="C" aria-pressed="false">C</button>
+        </div>
+      </div>
+      <div id="catalog-body"></div>
+      <p class="t-small muted journal-note">数据来源：CCF 推荐目录 2026（第七版），结构化数据 MIT 许可。等级以 CCF 官方最新版为准。</p>
     </div>
   </section>
 
@@ -156,7 +204,7 @@
           <a class="nav__logo bitlab" href="#top"><img class="bitlab-mark" src="bitlab-mark.png" alt="" width="28" height="22"><span>BitLab × HPC</span></a>
           <p class="footer__lede">BitLab 出品 · HPC 小组投稿日历。</p>
         </div>
-        <div class="span-2 footer__col"><h3>导航</h3><ul><li><a href="#conferences" data-view="conferences">会议</a></li><li><a href="#journals" data-view="journals">期刊</a></li><li><a href="#note" data-view="note">说明</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>导航</h3><ul><li><a href="#conferences" data-view="conferences">会议</a></li><li><a href="#journals" data-view="journals">期刊</a></li><li><a href="#catalog" data-view="catalog">目录</a></li><li><a href="#note" data-view="note">说明</a></li></ul></div>
         <div class="span-2 footer__col"><h3>数据</h3><ul><li><a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccf-deadlines</a></li><li><a href="https://ccfddl.com/" target="_blank" rel="noopener">ccfddl.com</a></li></ul></div>
         <div class="span-2 footer__col"><h3>仓库</h3><ul><li><a href="https://github.com/AllanCaoHang-cs/hpc-deadlines" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/AllanCaoHang-cs/hpc-deadlines/issues" target="_blank" rel="noopener">反馈</a></li></ul></div>
         <div class="span-2 footer__col"><h3>出处</h3><ul><li><a href="https://alidocs.dingtalk.com/i/nodes/20eMKjyp81ReqzPESrzEkgX6WxAZB1Gv" target="_blank" rel="noopener">小组清单</a></li><li><a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener">CCF 目录</a></li></ul></div>
@@ -174,6 +222,10 @@
 <dialog id="conf-dialog" class="conf-dialog" aria-label="会议详情">
   <div class="conf-dialog__body" id="conf-dialog-body"></div>
 </dialog>
+
+<button id="to-top" class="to-top" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>

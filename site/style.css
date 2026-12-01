@@ -273,3 +273,44 @@ html[data-theme="light"] .countdown--attention .countdown__num { color: #b45309;
 html[data-theme="light"] .phase--conf { color: #2563eb; background: color-mix(in oklab, #2563eb 14%, transparent); }
 html[data-theme="light"] .ground-inverse .phase--conf { color: #8fb8e8; background: color-mix(in oklab, #5b9dd9 20%, transparent); }
 html[data-theme="light"] .ground-inverse .countdown--attention .countdown__num { color: #e0b341; }
+/* ---------- 收藏按钮 ---------- */
+.fav-btn { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; }
+.fav-btn:hover { color: var(--p-accent); border-color: var(--p-accent); }
+.fav-btn.is-fav { color: var(--p-accent); border-color: var(--p-accent); }
+.fav-btn svg { width: 15px; height: 15px; }
+
+/* ---------- 排序控件 ---------- */
+.sort-field { display: grid; gap: 4px; }
+.sort-field select { height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 400 15px var(--font-text); cursor: pointer; }
+
+/* ---------- CCF 目录表 ---------- */
+.cat-domain { margin-bottom: 32px; }
+.cat-domain > h3 { font: var(--display-weight) 18px/1.3 var(--font-display); margin: 0 0 12px; letter-spacing: -0.01em; }
+.cat-group { margin-bottom: 16px; }
+.cat-group__label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.cat-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cat-table th { text-align: left; font: 500 12px var(--font-text); color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line-strong); }
+.cat-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cat-abbr { font-weight: 500; white-space: nowrap; }
+.cat-full { color: var(--ink); }
+.cat-pub { color: var(--muted); white-space: nowrap; }
+.cat-link { width: 44px; text-align: right; }
+.cat-table .conf-link { width: 26px; height: 26px; }
+.cat-table .conf-link svg { width: 13px; height: 13px; }
+
+/* ---------- 回到顶部 ---------- */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 20; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+.to-top:hover { color: var(--p-accent); border-color: var(--p-accent); }
+.to-top svg { width: 20px; height: 20px; }
+
+/* ---------- 弹窗介绍 ---------- */
+.modal-intro { font-size: 15px; line-height: 1.6; color: var(--ink); margin: 10px 0 0; padding: 12px 14px; background: color-mix(in oklab, var(--ink) 5%, transparent); border-radius: var(--r-md); }
+.modal-calhint { font-size: 12px; margin: 8px 0 0; }
+
+@media (max-width: 639px) {
+  .cat-pub { display: none; }
+  .cat-table { font-size: 13px; }
+  .cat-table td, .cat-table th { padding: 6px 6px; }
+  .to-top { right: 16px; bottom: 16px; }
+}

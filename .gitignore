@@ -8,3 +8,5 @@ site/.taste-skill/consistency/
 shots/
 .DS_Store.taste-skill/build.json
 .taste-skill/gate/
+site/catalog.json
+site/hpc-deadlines.ics
