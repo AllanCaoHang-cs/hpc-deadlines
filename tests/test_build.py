@@ -30,5 +30,20 @@ class TestRoster(unittest.TestCase):
         self.assertEqual(cas["thpc"], {"category": "计算机科学", "zone": 4, "top": False})
 
 
+class TestSync(unittest.TestCase):
+    def test_upstream_urls(self):
+        import sync
+        venues = sync.load_venues()
+        urls = sync.upstream_urls(venues)
+        self.assertEqual(len(urls), 11)
+        self.assertIn(("ics", "https://raw.githubusercontent.com/ccfddl/ccf-deadlines/main/conference/DS/ics.yml"), urls)
+
+    def test_validate_yaml_rejects_garbage(self):
+        import sync
+        with self.assertRaises(Exception):
+            sync.validate_yaml("title: [unclosed")
+        sync.validate_yaml("- title: ICS\n  confs: []\n")
+
+
 if __name__ == "__main__":
     unittest.main()
