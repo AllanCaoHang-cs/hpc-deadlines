@@ -2,5 +2,8 @@ __pycache__/
 *.pyc
 .taste-skill/chrome*
 .taste-skill/*history*.json
+.taste-skill/gate.json
+.taste-skill/probe.mjs
+site/.taste-skill/consistency/
 shots/
 .DS_Store
