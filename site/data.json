@@ -1,0 +1,1155 @@
+{
+  "generated_at": "2026-12-01T04:00:23+00:00",
+  "upstream": {
+    "repo": "ccfddl/ccf-deadlines",
+    "commit": "06fba08c3e6b27ceaa56b01b2ffa872b0b74510a",
+    "synced_at": "2026-12-01T04:00:15+00:00"
+  },
+  "conferences": [
+    {
+      "id": "sc",
+      "title": "SC",
+      "description": "International Conference for High Performance Computing, Networking, Storage, and Analysis",
+      "ccf": "A",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "sc21",
+          "link": "https://sc21.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 15-19, 2021",
+          "place": "St. Louis, Missouri, USA & Online",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-04-02 23:59:59",
+              "deadline": "2021-04-09 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "sc22",
+          "link": "https://sc22.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 14-18, 2022",
+          "place": "Dallas, Texas, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-03-25 23:59:59",
+              "deadline": "2022-04-01 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "sc23",
+          "link": "https://sc23.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 13-17, 2023",
+          "place": "DENVER, CO, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-03-30 23:59:59",
+              "deadline": "2023-04-06 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "sc24",
+          "link": "https://sc24.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 18-22, 2024",
+          "place": "ATLANTA, GA, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-03-26 23:59:59",
+              "deadline": "2024-04-02 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "sc25",
+          "link": "https://sc25.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 17-21, 2025",
+          "place": "St. louis, Missouri, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-04-07 23:59:59",
+              "deadline": "2025-04-14 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "sc26",
+          "link": "https://sc26.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 16-20, 2026",
+          "place": "McCormick Place, Chicago, Illinois, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-04-01 23:59:59",
+              "deadline": "2026-04-08 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ppopp",
+      "title": "PPoPP",
+      "description": "ACM SIGPLAN Symposium on Principles & Practice of Parallel Programming",
+      "ccf": "A",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "ppopp21",
+          "link": "https://ppopp21.sigplan.org/",
+          "timezone": "AoE",
+          "date": "March 1-3, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2020-08-07 23:59:59",
+              "deadline": "2020-08-13 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "ppopp22",
+          "link": "https://ppopp22.sigplan.org/",
+          "timezone": "AoE",
+          "date": "April 4-6, 2022",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-08-09 23:59:59",
+              "deadline": "2021-08-13 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "ppopp23",
+          "link": "https://ppopp23.sigplan.org/",
+          "timezone": "AoE",
+          "date": "February 26-March 1, 2023",
+          "place": "Montreal, Canada",
+          "timeline": [
+            {
+              "deadline": "2022-08-17 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "ppopp24",
+          "link": "https://conf.researchr.org/home/ppopp-2024",
+          "timezone": "AoE",
+          "date": "March 3-6, 2024",
+          "place": "Edinburgh, United Kingdom",
+          "timeline": [
+            {
+              "deadline": "2023-08-04 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "ppopp25",
+          "link": "https://ppopp25.sigplan.org/",
+          "timezone": "AoE",
+          "date": "March 2-5, 2025",
+          "place": "Las Vegas, Nevada, USA",
+          "timeline": [
+            {
+              "deadline": "2024-08-16 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "ppopp26",
+          "link": "https://ppopp26.sigplan.org/",
+          "timezone": "AoE",
+          "date": "February 2-4, 2026",
+          "place": "Sydney, Australia",
+          "timeline": [
+            {
+              "deadline": "2025-09-01 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "id": "ppopp27",
+          "link": "https://ppopp27.sigplan.org/",
+          "timezone": "AoE",
+          "date": "Mar 20-24, 2027",
+          "place": "Salt Lake City, Utah, USA",
+          "timeline": [
+            {
+              "deadline": "2026-08-03 23:59:59",
+              "decision_deadline": "2026-10-26 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spaa",
+      "title": "SPAA",
+      "description": "ACM Symposium on Parallelism in Algorithms and Architectures",
+      "ccf": "B",
+      "star": false,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "spaa21",
+          "link": "https://spaa.acm.org/spaa-2021/",
+          "timezone": "AoE",
+          "date": "July 6-8, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-02-08 23:59:59",
+              "deadline": "2021-02-11 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "spaa22",
+          "link": "https://spaa.acm.org/spaa-2022/",
+          "timezone": "AoE",
+          "date": "July 12-14, 2022",
+          "place": "Philadelphia, PA, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-02-21 23:59:59",
+              "deadline": "2022-02-28 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "spaa23",
+          "link": "https://spaa.acm.org/spaa-2023/",
+          "timezone": "AoE",
+          "date": "June 17-19, 2023",
+          "place": "Orlando, FL, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-01-12 23:59:59",
+              "deadline": "2023-01-17 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "spaa24",
+          "link": "https://spaa.acm.org/spaa-2024-2/",
+          "timezone": "AoE",
+          "date": "June 18-20, 2024",
+          "place": "Nantes, France",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-01-19 23:59:59",
+              "deadline": "2024-01-24 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "spaa25",
+          "link": "https://spaa.acm.org/call-for-papers/",
+          "timezone": "AoE",
+          "date": "July 29 - August 1, 2025",
+          "place": "Portland, Oregon",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-02-27 23:59:59",
+              "deadline": "2025-02-28 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "spaa26",
+          "link": "https://spaa.acm.org/spaa-2026/",
+          "timezone": "AoE",
+          "date": "July 7-9, 2026",
+          "place": "Egham, England",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-02-20 23:59:59",
+              "deadline": "2026-02-27 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "id": "spaa27",
+          "link": "https://spaa.acm.org/",
+          "timezone": "AoE",
+          "date": "June 5 - June 11, 2027",
+          "place": "Atlanta, GA, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-09-18 23:59:59",
+              "deadline": "2026-09-25 23:59:59",
+              "rebuttal_deadline": "2026-11-18 23:59:59",
+              "decision_deadline": "2026-12-05 23:59:59",
+              "comment": "Cycle 1"
+            },
+            {
+              "abstract_deadline": "2027-01-22 23:59:59",
+              "deadline": "2027-01-29 23:59:59",
+              "rebuttal_deadline": "2027-03-24 23:59:59",
+              "decision_deadline": "2027-04-10 23:59:59",
+              "comment": "Cycle 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pact",
+      "title": "PACT",
+      "description": "International Conference on Parallel Architectures and Compilation Techniques",
+      "ccf": "B",
+      "star": false,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "pact21",
+          "link": "http://pact21.snu.ac.kr/",
+          "timezone": "AoE",
+          "date": "September 27-30, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-04-19 23:59:59",
+              "deadline": "2021-04-19 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "pact22",
+          "link": "https://pact22.cs.illinois.edu/",
+          "timezone": "AoE",
+          "date": "October 10-12, 2022",
+          "place": "Chicago, Illinois, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-04-18 23:59:59",
+              "deadline": "2022-04-25 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "pact23",
+          "link": "https://pact2023.github.io/",
+          "timezone": "AoE",
+          "date": "October 23-25, 2023",
+          "place": "Vienna, Austria",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-03-25 23:59:59",
+              "deadline": "2023-04-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "pact24",
+          "link": "https://pact2024.github.io/",
+          "timezone": "AoE",
+          "date": "October 13-16, 2024",
+          "place": "Long Beach, California, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-03-25 23:59:59",
+              "deadline": "2024-04-01 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "pact25",
+          "link": "https://pact2025.github.io/",
+          "timezone": "AoE",
+          "date": "November 4-6, 2025",
+          "place": "Irvine, California, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-04-18 23:59:59",
+              "deadline": "2025-04-25 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "pact26",
+          "link": "https://pact2026.github.io/",
+          "timezone": "AoE",
+          "date": "October 20-22, 2026",
+          "place": "Chicago, Illinois, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-04-23 23:59:59",
+              "deadline": "2026-04-30 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icpp",
+      "title": "ICPP",
+      "description": "International Conference on Parallel Processing",
+      "ccf": "B",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "icpp21",
+          "link": "https://oaciss.uoregon.edu/icpp21/",
+          "timezone": "AoE",
+          "date": "August 9-12, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-04-23 23:59:59",
+              "deadline": "2021-04-23 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "icpp22",
+          "link": "https://icpp22.gitlabpages.inria.fr/",
+          "timezone": "AoE",
+          "date": "August 29-September 1, 2022",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-04-14 23:59:59",
+              "deadline": "2022-04-22 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "icpp23",
+          "link": "https://icpp23.sci.utah.edu/",
+          "timezone": "AoE",
+          "date": "August 8-10, 2023",
+          "place": "Salt Lake City, UTAH, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-04-14 23:59:59",
+              "deadline": "2023-04-22 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "icpp24",
+          "link": "https://icpp2024.org/",
+          "timezone": "AoE",
+          "date": "August 12-15, 2024",
+          "place": "Gotland, Sweden",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-04-22 23:59:59",
+              "deadline": "2024-04-29 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "icpp25",
+          "link": "https://icpp2025.sdsc.edu",
+          "timezone": "AoE",
+          "date": "September 8-11, 2025",
+          "place": "San Diego, CA, USA",
+          "timeline": [
+            {
+              "deadline": "2025-05-01 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "icpp26",
+          "link": "https://icpp2026.github.io/",
+          "timezone": "AoE",
+          "date": "September 29-October 1, 2026",
+          "place": "Singapore",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-04-24 23:59:59",
+              "deadline": "2026-05-01 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ics",
+      "title": "ICS",
+      "description": "ACM International Conference on Supercomputing",
+      "ccf": "B",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "ics21",
+          "link": "https://ics21.github.io/",
+          "timezone": "AoE",
+          "date": "June 15-17, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-01-28 23:59:59",
+              "deadline": "2021-02-04 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "ics22",
+          "link": "https://ics2022.github.io/",
+          "timezone": "AoE",
+          "date": "June 28-30, 2022",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-01-28 23:59:59",
+              "deadline": "2022-02-04 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "ics23",
+          "link": "https://nschiele.github.io/ICS2023/",
+          "timezone": "AoE",
+          "date": "June 21-23, 2023",
+          "place": "Orlando, Florida, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-01-27 23:59:59",
+              "deadline": "2023-02-03 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "ics24",
+          "link": "https://ics2024.github.io/",
+          "timezone": "AoE",
+          "date": "June 5-7, 2024",
+          "place": "Kyoto University, Kyoto, Japan",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-01-11 23:59:59",
+              "deadline": "2024-01-18 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "ics25",
+          "link": "https://hpcrl.github.io/ICS2025-webpage/",
+          "timezone": "AoE",
+          "date": "June 9-11, 2025",
+          "place": "Salt Lake City, U.S.A.",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-01-13 23:59:59",
+              "deadline": "2025-01-16 23:59:59",
+              "comment": "Cycle 1"
+            },
+            {
+              "abstract_deadline": "2025-02-24 23:59:59",
+              "deadline": "2025-02-27 23:59:59",
+              "comment": "Cycle 2"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "ics26",
+          "link": "https://dipsa-qub.github.io/ICS2026-webpage/",
+          "timezone": "AoE",
+          "date": "July 7-9, 2026",
+          "place": "Belfast, Northern Ireland, United Kingdom",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-12-09 23:59:59",
+              "deadline": "2025-12-16 23:59:59",
+              "comment": "Cycle 1"
+            },
+            {
+              "abstract_deadline": "2026-02-02 23:59:59",
+              "deadline": "2026-02-09 23:59:59",
+              "comment": "Cycle 2"
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "id": "ics27",
+          "link": "https://klab-ai3.github.io/ics2027/",
+          "timezone": "AoE",
+          "date": "June 5-8, 2027",
+          "place": "Atlanta, Georgia, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-12-01 23:59:59",
+              "deadline": "2026-12-07 23:59:59",
+              "decision_deadline": "2027-03-12 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipdps",
+      "title": "IPDPS",
+      "description": "IEEE International Parallel and Distributed Processing Symposium",
+      "ccf": "B",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "ipdps21",
+          "link": "https://www.ipdps.org/ipdps2021/",
+          "timezone": "AoE",
+          "date": "May 18-20, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2020-10-12 23:59:59",
+              "deadline": "2020-10-19 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "ipdps22",
+          "link": "https://www.ipdps.org/ipdps2022/",
+          "timezone": "AoE",
+          "date": "May 31-June 2, 2022",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-10-08 23:59:59",
+              "deadline": "2021-10-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "ipdps23",
+          "link": "https://www.ipdps.org/ipdps2023/",
+          "timezone": "AoE",
+          "date": "May 16-18, 2023",
+          "place": "St. Petersburg, Florida USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-09-29 23:59:59",
+              "deadline": "2022-10-06 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "ipdps24",
+          "link": "https://www.ipdps.org/",
+          "timezone": "AoE",
+          "date": "May 28-30, 2024",
+          "place": "San Francisco, California USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-09-28 23:59:59",
+              "deadline": "2023-10-05 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "ipdps25",
+          "link": "https://www.ipdps.org/",
+          "timezone": "AoE",
+          "date": "June 5-7, 2025",
+          "place": "Politecnico di Milano, Milan, Italy",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-10-03 23:59:59",
+              "deadline": "2024-10-10 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "ipdps26",
+          "link": "https://www.ipdps.org/",
+          "timezone": "AoE",
+          "date": "May 27-29, 2026",
+          "place": "New Orleans, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-10-02 23:59:59",
+              "deadline": "2025-10-09 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "id": "ipdps27",
+          "link": "https://www.ipdps.org/",
+          "timezone": "AoE",
+          "date": "June 1-5, 2027",
+          "place": "Seattle, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-10-01 23:59:59",
+              "deadline": "2026-10-08 23:59:59",
+              "rebuttal_deadline": "2026-12-03 23:59:59",
+              "decision_deadline": "2027-02-02 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "europar",
+      "title": "Euro-Par",
+      "description": "European Conference on Parallel and Distributed Computing",
+      "ccf": "B",
+      "star": false,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "euro-par21",
+          "link": "https://2021.euro-par.org/",
+          "timezone": "AoE",
+          "date": "September 1-3, 2021",
+          "place": "Virtual",
+          "timeline": [
+            {
+              "abstract_deadline": "2021-02-08 23:59:59",
+              "deadline": "2021-02-19 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "euro-par22",
+          "link": "https://2022.euro-par.org/",
+          "timezone": "AoE",
+          "date": "August 24-26, 2022",
+          "place": "Glasgow, UK (hybrid)",
+          "timeline": [
+            {
+              "abstract_deadline": "2022-02-11 23:59:59",
+              "deadline": "2022-02-18 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "euro-par23",
+          "link": "https://2023.euro-par.org",
+          "timezone": "AoE",
+          "date": "August 30-September 1, 2023",
+          "place": "Limassol, Cyprus",
+          "timeline": [
+            {
+              "abstract_deadline": "2023-02-24 23:59:59",
+              "deadline": "2023-03-03 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "euro-par24",
+          "link": "https://2024.euro-par.org",
+          "timezone": "AoE",
+          "date": "August 28-30, 2024",
+          "place": "Madrid, Spain",
+          "timeline": [
+            {
+              "abstract_deadline": "2024-03-15 23:59:59",
+              "deadline": "2024-03-25 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "euro-par25",
+          "link": "https://2025.euro-par.org/",
+          "timezone": "AoE",
+          "date": "August 27-29, 2025",
+          "place": "Dresden, Germany",
+          "timeline": [
+            {
+              "abstract_deadline": "2025-03-03 23:59:59",
+              "deadline": "2025-03-17 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "euro-par26",
+          "link": "https://2026.euro-par.org/",
+          "timezone": "AoE",
+          "date": "August 26-28, 2026",
+          "place": "Pisa, Italy",
+          "timeline": [
+            {
+              "abstract_deadline": "2026-03-06 23:59:59",
+              "deadline": "2026-03-13 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hpcc",
+      "title": "HPCC",
+      "description": "IEEE International Conference on High Performance Computing and Communications",
+      "ccf": "C",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "hpcc2021",
+          "link": "https://www.ieee-hpcc.org/2021/",
+          "timezone": "AoE",
+          "date": "December 20-22, 2021",
+          "place": "Haikou, China",
+          "timeline": [
+            {
+              "deadline": "2021-09-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "hpcc2022",
+          "link": "https://www.ieee-hpcc.org/2022/",
+          "timezone": "AoE",
+          "date": "December 18-21, 2022",
+          "place": "Chengdu, China",
+          "timeline": [
+            {
+              "deadline": "2022-09-20 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "hpcc2023",
+          "link": "http://www.swinflow.org/confs/2023/hpcc/",
+          "timezone": "UTC-10",
+          "date": "December 13-15, 2023",
+          "place": "Melbourne, Australia",
+          "timeline": [
+            {
+              "deadline": "2023-09-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "hpcc2024",
+          "link": "http://www.ieee-hust-ncc.org/2024/HPCC/index.html",
+          "timezone": "AoE",
+          "date": "TBD",
+          "place": "Wuhan, China",
+          "timeline": [
+            {
+              "deadline": "2024-08-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "hpcc2025",
+          "link": "https://hpcn.exeter.ac.uk/hpcc2025/",
+          "timezone": "AoE",
+          "date": "August 13-15, 2025",
+          "place": "Exeter, UK",
+          "timeline": [
+            {
+              "deadline": "2025-05-18 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "hpcc2026",
+          "link": "https://ieee-hyper-intelligence.org/2026/hpcc/",
+          "timezone": "AoE",
+          "date": "October 29 - November 2, 2026",
+          "place": "Luoyang, Henan, China",
+          "timeline": [
+            {
+              "deadline": "2026-08-05 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ispa",
+      "title": "ISPA",
+      "description": "IEEE International Symposium on Parallel and Distributed Processing with Applications",
+      "ccf": "C",
+      "star": false,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "ispa21",
+          "link": "http://www.cloud-conf.net/ispa2021/",
+          "timezone": "AoE",
+          "date": "September 30-October 3, 2021",
+          "place": "New York, USA",
+          "timeline": [
+            {
+              "deadline": "2021-07-09 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "ispa23",
+          "link": "http://www.ieee-hust-ncc.org/2023/ISPA/index.html",
+          "timezone": "AoE",
+          "date": "December 22-24, 2023",
+          "place": "Wuhan, China (Hybrid)",
+          "timeline": [
+            {
+              "deadline": "2023-09-15 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "ispa24",
+          "link": "https://www.ieee-ispa.org/2024/ispa/",
+          "timezone": "AoE",
+          "date": "October 30-November 1, 2024",
+          "place": "Kaifeng, China",
+          "timeline": [
+            {
+              "deadline": "2024-07-22 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "ispa25",
+          "link": "https://www.ieee-ai-for-science.org/2025/ispa/",
+          "timezone": "AoE",
+          "date": "October 10-12, 2025",
+          "place": "Shenyang, China",
+          "timeline": [
+            {
+              "deadline": "2025-07-31 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "ispa26",
+          "link": "https://ieee-ai-for-science.org/2026/ispa/",
+          "timezone": "AoE",
+          "date": "December 27-30, 2026",
+          "place": "Kuala Lumpur, Malaysia",
+          "timeline": [
+            {
+              "deadline": "2026-09-30 23:59:59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ica3pp",
+      "title": "ICA3PP",
+      "description": "International Conference on Algorithms and Architectures for Parallel Processing",
+      "ccf": "C",
+      "star": true,
+      "editions": [
+        {
+          "year": 2021,
+          "id": "ica3pp21",
+          "link": "https://nsclab.org/ica3pp2021/",
+          "timezone": "AoE",
+          "date": "December 3-5, 2021",
+          "place": "Online",
+          "timeline": [
+            {
+              "deadline": "2021-09-29 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "id": "ica3pp22",
+          "link": "https://ica3pp2022.compute.dtu.dk/",
+          "timezone": "AoE",
+          "date": "October 10-12, 2022",
+          "place": "Copenhagen, Denmark (Online)",
+          "timeline": [
+            {
+              "deadline": "2022-06-30 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "id": "ica3pp23",
+          "link": "http://tjutanklab.com/ica3pp2023/",
+          "timezone": "UTC-8",
+          "date": "October 20-22, 2023",
+          "place": "Tianjin, China",
+          "timeline": [
+            {
+              "deadline": "2023-05-30 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "id": "ica3pp24",
+          "link": "https://ica3pp2024.scimeeting.cn/en/web/index/21666",
+          "timezone": "AoE",
+          "date": "October 29-31, 2024",
+          "place": "Macau, China",
+          "timeline": [
+            {
+              "deadline": "2024-06-09 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "id": "ica3pp25",
+          "link": "https://ieee-cybermatics.org/2025/ica3pp/",
+          "timezone": "AoE",
+          "date": "October 30 - November 1, 2025",
+          "place": "Zhengzhou, Henan, China",
+          "timeline": [
+            {
+              "deadline": "2025-08-10 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2026,
+          "id": "ica3pp26",
+          "link": "https://hpcn.exeter.ac.uk/ica3pp2026/",
+          "timezone": "AoE",
+          "date": "October 26-28, 2026",
+          "place": "Exeter, UK",
+          "timeline": [
+            {
+              "deadline": "2026-07-25 23:59:59"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journals": [
+    {
+      "id": "tpds",
+      "title": "TPDS",
+      "description": "IEEE Transactions on Parallel and Distributed Systems",
+      "ccf": "A",
+      "star": true,
+      "cas2025": {
+        "category": "计算机科学",
+        "zone": 2,
+        "top": true
+      },
+      "if": 5.9,
+      "publisher": "IEEE",
+      "link": "https://www.computer.org/csdl/journal/td"
+    },
+    {
+      "id": "taco",
+      "title": "TACO",
+      "description": "ACM Transactions on Architecture and Code Optimization",
+      "ccf": "A",
+      "star": false,
+      "cas2025": {
+        "category": "计算机科学",
+        "zone": 3,
+        "top": false
+      },
+      "if": 2.9,
+      "publisher": "ACM",
+      "link": "https://dl.acm.org/journal/taco"
+    },
+    {
+      "id": "jpdc",
+      "title": "JPDC",
+      "description": "Journal of Parallel and Distributed Computing",
+      "ccf": "B",
+      "star": true,
+      "cas2025": {
+        "category": "计算机科学",
+        "zone": 3,
+        "top": false
+      },
+      "if": 3.4,
+      "publisher": "Elsevier",
+      "link": "https://www.sciencedirect.com/journal/journal-of-parallel-and-distributed-computing"
+    },
+    {
+      "id": "parco",
+      "title": "Parallel Computing",
+      "description": "Parallel Computing",
+      "ccf": "B",
+      "star": false,
+      "cas2025": {
+        "category": "计算机科学",
+        "zone": 3,
+        "top": false
+      },
+      "if": 1.1,
+      "publisher": "Elsevier",
+      "link": "https://www.sciencedirect.com/journal/parallel-computing"
+    },
+    {
+      "id": "thpc",
+      "title": "THPC",
+      "description": "CCF Transactions on High Performance Computing",
+      "ccf": "C",
+      "star": true,
+      "cas2025": {
+        "category": "计算机科学",
+        "zone": 4,
+        "top": false
+      },
+      "if": 1.4,
+      "publisher": "Springer",
+      "link": "https://link.springer.com/journal/42514"
+    }
+  ]
+}
