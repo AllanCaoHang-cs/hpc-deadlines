@@ -102,3 +102,69 @@ export function buildICS(confs, now = new Date()) {
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");
 }
+
+// 倒计时紧迫度分级（参考 ccf-deadlines：<3 紧急 / <7 警告 / <30 关注）
+export function urgency(ms) {
+  if (ms <= 0) return "done";
+  const d = ms / 86400000;
+  if (d < 3) return "urgent";
+  if (d < 7) return "warning";
+  if (d < 30) return "attention";
+  return "normal";
+}
+
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+// 解析会议开始日期，如 "June 5-8, 2027" / "Mar 20-24, 2027" / "June 5 - June 11, 2027"
+export function parseConfStart(dateStr) {
+  const m = /([A-Za-z]{3,})\s+(\d{1,2})/.exec(dateStr || "");
+  const y = /(\d{4})/.exec(dateStr || "");
+  if (!m || !y) return null;
+  const mon = MONTHS[m[1].toLowerCase().slice(0, 3)];
+  if (mon === undefined) return null;
+  return new Date(Date.UTC(+y[1], mon, +m[2]));
+}
+
+const PHASE_LABEL = {
+  abstract_deadline: "待提交", deadline: "待提交",
+  rebuttal_deadline: "待 Rebuttal", decision_deadline: "待通知", conference: "待开会",
+};
+// 会议当前阶段：取最近一个未来节点（含录用通知与开会日期）
+export function confPhase(conf, now = new Date()) {
+  const pts = [];
+  for (const ed of conf.editions) {
+    for (const ev of editionEvents(ed)) pts.push({ date: ev.date, key: ev.key, ed, ev });
+    const cs = parseConfStart(ed.date);
+    if (cs) pts.push({ date: cs, key: "conference", ed, ev: { label: "开会", date: cs, raw: ed.date } });
+  }
+  const future = pts.filter((p) => p.date > now).sort((a, b) => a.date - b.date);
+  if (future.length) {
+    const p = future[0];
+    return { key: p.key, label: PHASE_LABEL[p.key], point: p };
+  }
+  return { key: "tbd", label: "待下届公布", point: null };
+}
+
+// 按最近一届的截稿月日，预估下届（参考 ccf-deadlines 的 estimated_deadlines）
+export function estimateNext(conf) {
+  const maxYear = conf.editions.reduce((m, x) => Math.max(m, x.year), 0);
+  const nextYear = maxYear + 1;
+  const eds = [...conf.editions].sort((a, b) => b.year - a.year);
+  const pad = (n) => String(n).padStart(2, "0");
+  for (const e of eds) {
+    const evs = editionEvents(e);
+    const dl = evs.find((ev) => ev.key === "deadline");
+    if (!dl) continue;
+    const ab = evs.find((ev) => ev.key === "abstract_deadline");
+    const proj = (raw) => {
+      const [d, t] = raw.split(" ");
+      const [, M, D] = d.split("-").map(Number);
+      return deadlineToUTC(`${nextYear}-${pad(M)}-${pad(D)} ${t}`, e.timezone || "AoE");
+    };
+    return { year: nextYear, sourceYear: e.year, abstract: ab ? proj(ab.raw) : null, deadline: proj(dl.raw), timezone: e.timezone || "AoE" };
+  }
+  return null;
+}
+
+export function buildICSForConf(conf, now = new Date()) {
+  return buildICS([conf], now);
+}

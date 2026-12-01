@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS } from "../site/logic.js";
+import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf } from "../site/logic.js";
 
 // 时区换算：AoE 截止 = 北京次日 19:59
 const d = deadlineToUTC("2026-12-07 23:59:59", "AoE");
@@ -34,5 +34,38 @@ assert.ok(ics.includes("DTSTART:20261202T115959Z")); // 摘要 12-01 AoE
 assert.ok(ics.includes("DTSTART:20261208T115959Z")); // 全文 12-07 AoE
 assert.ok(ics.includes("SUMMARY:ICS '27 摘要截稿"));
 assert.ok(!ics.includes("X '20")); // 已过期不进日历
+
+// 紧迫度分级
+assert.equal(urgency(2 * 86400000), "urgent");
+assert.equal(urgency(5 * 86400000), "warning");
+assert.equal(urgency(20 * 86400000), "attention");
+assert.equal(urgency(60 * 86400000), "normal");
+assert.equal(urgency(0), "done");
+
+// 会议日期解析
+assert.equal(parseConfStart("June 5-8, 2027").toISOString(), "2027-06-05T00:00:00.000Z");
+assert.equal(parseConfStart("Mar 20-24, 2027").toISOString(), "2027-03-20T00:00:00.000Z");
+assert.equal(parseConfStart("June 5 - June 11, 2027").toISOString(), "2027-06-05T00:00:00.000Z");
+assert.equal(parseConfStart("TBD"), null);
+
+// 阶段状态
+assert.equal(confPhase(conf, new Date("2026-12-01T04:00:00Z")).label, "待提交");
+assert.equal(confPhase(conf, new Date("2026-12-09T00:00:00Z")).label, "待开会"); // 全文已过，开会未到
+const reb = { id: "ipdps", title: "IPDPS", description: "x", ccf: "B", star: true, editions: [{ year: 2027, id: "ipdps27", timezone: "AoE", date: "June 1-5, 2027", timeline: [{ deadline: "2026-10-08 23:59:59", rebuttal_deadline: "2026-12-03 23:59:59", decision_deadline: "2027-02-02 23:59:59" }] }] };
+assert.equal(confPhase(reb, new Date("2026-12-01T04:00:00Z")).label, "待 Rebuttal");
+assert.equal(confPhase(reb, new Date("2026-12-05T00:00:00Z")).label, "待通知");
+const dormant = { id: "sc", title: "SC", description: "x", ccf: "A", star: true, editions: [{ year: 2026, id: "sc26", timezone: "AoE", date: "November 16-20, 2026", timeline: [{ deadline: "2026-04-08 23:59:59" }] }] };
+assert.equal(confPhase(dormant, new Date("2026-12-01T04:00:00Z")).label, "待下届公布");
+
+// 预估下届
+const est = estimateNext(dormant);
+assert.equal(est.year, 2027);
+assert.equal(est.sourceYear, 2026);
+assert.equal(est.deadline.toISOString(), "2027-04-09T11:59:59.000Z"); // AoE 4-8 23:59 = UTC 4-9 11:59
+assert.equal(estimateNext(conf).year, 2028); // 已有 2027 届 → 预估 2028
+
+// 单会议日历
+const one = buildICSForConf(conf, now);
+assert.ok(one.includes("BEGIN:VCALENDAR") && one.includes("ICS '27"));
 
 console.log("LOGIC-OK");
