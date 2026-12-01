@@ -21,9 +21,9 @@ assert.equal(nx.event.key, "abstract_deadline");
 assert.equal(nx.edition.id, "ics27");
 assert.equal(nextDeadline(conf, new Date("2026-12-02T12:00:00Z")).event.key, "deadline"); // 摘要已于 11:59:59Z 截止
 
-const past = { ...conf, id: "x", title: "X", star: false, ccf: "C", editions: [{ year: 2020, id: "x20", timezone: "AoE", timeline: [{ deadline: "2020-01-01 23:59:59" }] }] };
-assert.equal(filterConfs([conf, past], {}, now).length, 1);
-assert.equal(filterConfs([conf, past], { showExpired: true }, now).length, 2);
+const past = { ...conf, id: "x", title: "X", description: "Past Conference", star: false, ccf: "C", editions: [{ year: 2020, id: "x20", timezone: "AoE", timeline: [{ deadline: "2020-01-01 23:59:59" }] }] };
+assert.equal(filterConfs([conf, past], {}, now).length, 2); // 默认全部显示
+assert.equal(filterConfs([conf, past], { upcomingOnly: true }, now).length, 1);
 assert.equal(filterConfs([conf, past], { starOnly: true }, now).length, 1);
 assert.equal(filterConfs([conf, past], { ccf: "A" }, now).length, 0);
 assert.equal(filterConfs([conf, past], { query: "supercomputing" }, now).length, 1);

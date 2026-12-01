@@ -51,23 +51,29 @@ export function nextDeadline(conf, now = new Date()) {
   return best;
 }
 
-export function filterConfs(confs, { ccf = "all", starOnly = false, query = "", showExpired = false } = {}, now = new Date()) {
+export function filterConfs(confs, { ccf = "all", starOnly = false, query = "", upcomingOnly = false } = {}, now = new Date()) {
   const q = query.trim().toLowerCase();
+  const latestDate = (c) => Math.max(...c.editions.flatMap((ed) => editionEvents(ed).map((ev) => ev.date.getTime())));
   return confs
     .map((c) => ({ conf: c, next: nextDeadline(c, now) }))
     .filter(({ conf, next }) => {
       if (ccf !== "all" && conf.ccf !== ccf) return false;
       if (starOnly && !conf.star) return false;
       if (q && !(conf.title.toLowerCase().includes(q) || conf.description.toLowerCase().includes(q))) return false;
-      if (!showExpired && !next) return false;
+      if (upcomingOnly && !next) return false;
       return true;
     })
     .sort((a, b) => {
       if (a.next && b.next) return a.next.event.date - b.next.event.date;
       if (a.next) return -1;
       if (b.next) return 1;
-      return a.conf.title.localeCompare(b.conf.title);
+      return latestDate(b.conf) - latestDate(a.conf); // 已截稿：最近一届在前
     });
+}
+
+// 数据中最新一届（无未来截稿时卡片展示用）
+export function latestEdition(conf) {
+  return conf.editions.reduce((a, b) => (b.year > a.year ? b : a), conf.editions[0]);
 }
 
 const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
