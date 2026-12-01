@@ -2,6 +2,25 @@ import { deadlineToUTC, beijingString, editionEvents, nextDeadline, filterConfs,
 
 const state = { data: null, ccf: "all", starOnly: false, upcomingOnly: false, query: "" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// 主题：日间 / 夜间 / 跟随系统，localStorage 持久化
+const THEME_KEY = "hpcddl-theme";
+let themeMode = "system";
+try { themeMode = localStorage.getItem(THEME_KEY) || "system"; } catch (e) {}
+function applyTheme() {
+  const dark = themeMode === "dark" || (themeMode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.content = dark ? "#18191b" : "#eff0f1";
+  document.querySelectorAll(".theme-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeMode === themeMode)));
+}
+applyTheme();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (themeMode === "system") applyTheme(); });
+document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", () => {
+  themeMode = b.dataset.themeMode;
+  try { localStorage.setItem(THEME_KEY, themeMode); } catch (e) {}
+  applyTheme();
+}));
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const p2 = (n) => String(n).padStart(2, "0");

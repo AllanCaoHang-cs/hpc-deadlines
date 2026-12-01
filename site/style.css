@@ -246,3 +246,26 @@ main > section.section--util > .wrap { height: auto; }
   .conf-dialog__body { padding: 20px; }
   .modal-actions .btn { flex: 1; }
 }
+
+/* ---------- 主题切换器 ---------- */
+.theme-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.theme-btn { width: 32px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: none; border-radius: calc(var(--r-sm) - 2px); background: transparent; color: var(--muted); cursor: pointer; }
+.theme-btn:hover { color: var(--ink); }
+.theme-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.theme-btn svg { width: 16px; height: 16px; }
+
+/* ---------- 日间模式：交换调色板对（base 浅 / inverse 深） ---------- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --p-bg: #eff0f1; --p-surface: #ffffff; --p-ink: #18191b; --p-muted: #5b5c5e;
+  --p-accent: #c2410c; --p-accent-ink: #ffffff; --p-action: #c2410c; --p-action-ink: #ffffff;
+  --p-inv-bg: #18191b; --p-inv-surface: #222427; --p-inv-ink: #eff0f1; --p-inv-muted: #9c9ea3;
+  --p-inv-accent: #ff6b52; --p-inv-accent-ink: #18191b; --p-inv-action: #ff6b52; --p-inv-action-ink: #18191b;
+  --rank-a: #d92d20; --rank-b: #b45309; --rank-c: #067647; --star: #b42318;
+}
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="light"] .ground-inverse { --rank-a: #ff6b52; --rank-b: #f5a524; --rank-c: #4cc38a; --star: #ff6b52; }
+html[data-theme="light"] .countdown--attention .countdown__num { color: #b45309; }
+html[data-theme="light"] .phase--conf { color: #2563eb; background: color-mix(in oklab, #2563eb 14%, transparent); }
+html[data-theme="light"] .ground-inverse .phase--conf { color: #8fb8e8; background: color-mix(in oklab, #5b9dd9 20%, transparent); }
+html[data-theme="light"] .ground-inverse .countdown--attention .countdown__num { color: #e0b341; }
