@@ -279,9 +279,11 @@ html[data-theme="light"] .ground-inverse .countdown--attention .countdown__num {
 .fav-btn.is-fav { color: var(--p-accent); border-color: var(--p-accent); }
 .fav-btn svg { width: 15px; height: 15px; }
 
-/* ---------- 排序控件 ---------- */
-.sort-field { display: grid; gap: 4px; }
-.sort-field select { height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: 400 15px var(--font-text); cursor: pointer; }
+/* ---------- 排序控件（与 chip 一致） ---------- */
+.sort-field { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.sort-field .t-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.sort-field select { appearance: none; -webkit-appearance: none; border: none; background: transparent; color: var(--ink); font: 500 15px var(--font-text); height: auto; padding: 0 18px 0 0; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%239c9ea3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right center; background-size: 12px; }
+.sort-field select:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
 /* ---------- CCF 目录表 ---------- */
 .cat-domain { margin-bottom: 32px; }

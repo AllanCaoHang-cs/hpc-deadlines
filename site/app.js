@@ -198,17 +198,18 @@ function openJournal(id) {
 
 // ---------- CCF 目录 ----------
 let catalog = null;
-const catState = { q: "", rank: "all", type: "all" };
+const catState = { q: "", rank: "all", type: "all", domain: "1" };
 function renderCatalog() {
   if (!catalog) return;
   const q = catState.q.toLowerCase();
   let html = "";
   for (const dom of catalog.domains) {
+    if (catState.domain !== "all" && String(dom.id) !== catState.domain) continue;
     const groups = [];
-    for (const type of ["journals", "conferences"]) {
-      if (catState.type !== "all" && catState.type !== type) continue;
-      for (const rank of ["A", "B", "C"]) {
-        if (catState.rank !== "all" && catState.rank !== rank) continue;
+    for (const rank of ["A", "B", "C"]) {
+      if (catState.rank !== "all" && catState.rank !== rank) continue;
+      for (const type of ["conferences", "journals"]) {
+        if (catState.type !== "all" && catState.type !== type) continue;
         const items = (dom[type][rank] || []).filter((it) => !q || (it.abbr || "").toLowerCase().includes(q) || (it.full_name || "").toLowerCase().includes(q));
         if (items.length) groups.push({ type, rank, items });
       }
@@ -225,6 +226,11 @@ function renderCatalog() {
     html += `</section>`;
   }
   $("#catalog-body").innerHTML = html || '<p class="empty-note">无匹配条目。</p>';
+}
+function populateDomainSelect() {
+  const sel = $("#cat-domain");
+  sel.innerHTML = '<option value="all">全部领域</option>' + catalog.domains.map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
+  sel.value = catState.domain;
 }
 
 // ---------- 页头最近截稿 ----------
@@ -291,6 +297,7 @@ function bindFilters() {
   $("#export-ics").addEventListener("click", () => downloadICS(buildICS(state.data.conferences), "hpc-deadlines.ics"));
   // 目录筛选
   $("#cat-search").addEventListener("input", (e) => { catState.q = e.target.value; renderCatalog(); });
+  $("#cat-domain").addEventListener("change", (e) => { catState.domain = e.target.value; renderCatalog(); });
   document.querySelectorAll("[data-cat-rank]").forEach((b) => b.addEventListener("click", () => {
     catState.rank = b.dataset.catRank;
     document.querySelectorAll("[data-cat-rank]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
@@ -318,7 +325,7 @@ async function init() {
   const synced = (state.data.upstream.synced_at || "").slice(0, 10);
   $("#sync-line").innerHTML = `数据来源 ccf-deadlines（MIT）${synced ? " · 同步于&nbsp;" + synced : ""}`;
   renderHead(); renderConfs(); renderJournals(); bindFilters();
-  fetch("catalog.json").then((r) => r.json()).then((c) => { catalog = c; renderCatalog(); }).catch(() => {});
+  fetch("catalog.json").then((r) => r.json()).then((c) => { catalog = c; populateDomainSelect(); renderCatalog(); }).catch(() => {});
   document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); }));
   window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
   showView(location.hash.slice(1) || "conferences");
