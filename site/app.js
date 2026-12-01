@@ -25,6 +25,17 @@ function fmtCountdown(ms) {
   const sec = s % 60;
   return d > 0 ? `${d} 天 ${p2(h)}:${p2(m)}:${p2(sec)}` : `${p2(h)}:${p2(m)}:${p2(sec)}`;
 }
+// 列表卡片用小时粒度（降低刷新负载）；页头与弹窗用秒级
+function fmtHour(ms) {
+  if (ms <= 0) return "已截稿";
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (d > 0) return `${d} 天 ${h} 时`;
+  if (h > 0) return `${h} 时`;
+  return `${m} 分`;
+}
 function badge(ccf) {
   return `<span class="badge badge--${ccf.toLowerCase()}"><i aria-hidden="true"></i>CCF ${ccf}</span>`;
 }
@@ -57,7 +68,7 @@ function confCard(conf, next, now, wide) {
   const events = cardEvents(ed).slice(0, 3);
   const year = `'${String(ed.year).slice(2)}`;
   const count = next
-    ? `<div class="countdown countdown--${urgency(next.event.date - now)}"><span class="countdown__num mono" data-countdown="${next.event.date.toISOString()}">${fmtCountdown(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
+    ? `<div class="countdown countdown--${urgency(next.event.date - now)}"><span class="countdown__num mono" data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
   return `<article class="card conf-card ${wide ? "span-6" : "span-4"}" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
     <div class="conf-card__head">${badge(conf.ccf)}${starEl(conf.star)}<h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}</div>
@@ -181,6 +192,15 @@ function tick() {
   });
   if (expired) { renderConfs(); renderHead(); }
 }
+// 卡片小时粒度：每分钟刷新一次，紧迫度配色随之更新
+function tickHour() {
+  const now = new Date();
+  document.querySelectorAll("[data-countdown-hour]").forEach((el) => {
+    const ms = new Date(el.dataset.countdownHour) - now;
+    el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtHour(ms);
+    if (el.parentElement) el.parentElement.className = `countdown countdown--${urgency(ms)}`;
+  });
+}
 
 function bindFilters() {
   document.querySelectorAll("[data-ccf]").forEach((btn) => {
@@ -219,6 +239,18 @@ function bindFilters() {
   $("#export-ics").addEventListener("click", () => downloadICS(buildICS(state.data.conferences), "hpc-deadlines.ics"));
 }
 
+const VIEWS = ["conferences", "journals", "note"];
+function showView(name) {
+  if (!VIEWS.includes(name)) name = "conferences";
+  document.querySelectorAll("[data-view-panel]").forEach((p) => { p.hidden = p.dataset.viewPanel !== name; });
+  document.querySelectorAll(".nav__link[data-view]").forEach((a) => {
+    if (a.dataset.view === name) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  history.replaceState(null, "", "#" + name);
+}
+
 async function init() {
   const res = await fetch("data.json");
   state.data = await res.json();
@@ -228,9 +260,16 @@ async function init() {
   renderConfs();
   renderJournals();
   bindFilters();
+  document.querySelectorAll("[data-view]").forEach((el) => {
+    el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); });
+  });
+  window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+  showView(location.hash.slice(1) || "conferences");
   const dlg = $("#conf-dialog");
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
   setInterval(tick, 1000);
+  setInterval(tickHour, 60000);
+  tickHour();
 }
 
 init();

@@ -143,6 +143,8 @@
 
 main > section.section--util { height: auto; min-height: 0; --padt: 40px; --padb: 56px; }
 main > section.section--util > .wrap { height: auto; }
+[data-view-panel][hidden] { display: none; }
+.nav__link[aria-current="page"] { color: var(--ink); }
 .section-head--sm { margin-bottom: 20px; }
 .section-head--sm h2 { font: var(--display-weight) 26px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }
 .section-sub { font-size: 14px; color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
