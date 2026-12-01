@@ -1,7 +1,5 @@
 # HPC Deadlines
 
-浙江科技大学 HPC 小组的投稿日历：跟踪组内倾向投稿的 **11 个会议 + 5 个期刊**，类似 [ccfddl.com](https://ccfddl.com/)，但只收录我们自己的清单。
-
 **线上地址**：<https://allancaohang-cs.github.io/hpc-deadlines/>
 
 ## 功能
@@ -10,7 +8,7 @@
 - 筛选：CCF 等级、★ 重点、只看未截稿、关键词搜索；按最近截稿日排序。
 - 期刊页签：CCF 等级 + **中科院 2025 年 3 月升级版大类分区**（含 Top 标记）+ 最新 IF + 出版商 + 官网；滚动投稿无固定截稿日。
 - 一键导出 iCal（.ics），订阅全部未来截稿日。
-- 数据每周一 08:00（北京）自动同步自 [ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)（MIT）。
+- 数据每周一、周四 08:00（北京）自动同步自 [ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)（MIT）。
 
 ## 收录清单
 
@@ -46,7 +44,7 @@ python3 -m http.server 8765 --directory site   # 本地预览 http://localhost:8
 
 ### 更新机制
 
-- `.github/workflows/sync.yml`：每周一 cron + 手动触发，拉上游 → 构建 → 测试 → 有变化才 commit+push。
+- `.github/workflows/sync.yml`：每周一、周四 cron + 手动触发，拉上游 → 构建 → 测试 → 有变化才 commit+push。
 - `.github/workflows/deploy.yml`：push main 触发，构建 → 测试 → 部署 GitHub Pages。
 - 手动立即同步：Actions 页跑 "Sync upstream deadlines"，或本地 sync+build 后提交。
 

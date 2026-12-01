@@ -125,8 +125,26 @@
 .note-facts { margin-top: var(--s-7); max-width: 720px; }
 #note { overflow: clip; }
 
-/* 工具站适配：会议网格高度随内容（11 个刊物全展示），不被固定屏高裁切溢入下一节 */
-#conferences { height: auto; min-height: calc(2 * 100svh); }
+/* 工具站布局：紧凑页头 + 内容节高度随内容（首屏直达会议网格） */
+.page-head { padding: calc(var(--nav) + 40px) 0 8px; }
+.page-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.page-head h1 { font: var(--display-weight) clamp(30px, 4vw, 44px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
+.page-head__lead { font-size: 16px; color: var(--muted); margin: 8px 0 0; }
+.page-head__meta { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
+.head-nearest { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+.head-nearest__label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.head-nearest__conf { font-size: 15px; font-weight: 500; }
+.head-nearest__count { font: 500 20px/1 var(--font-mono); color: var(--p-accent); letter-spacing: -0.02em; white-space: nowrap; }
+.head-nearest--none { font-size: 14px; color: var(--muted); }
+
+.section--util { height: auto; min-height: 0; --padt: 40px; --padb: 56px; }
+.section-head--sm { margin-bottom: 20px; }
+.section-head--sm h2 { font: var(--display-weight) 26px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+.section-sub { font-size: 14px; color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
+
+.bitlab { display: inline-flex; align-items: center; gap: 8px; }
+.bitlab-mark { flex: none; }
+.bitlab span { font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: -0.02em; }
 
 /* kit 的 14.5vw 为短名设计；HPC Deadlines 13 字符需收小以守住右线 */
 .close__word { font-size: clamp(44px, 9.5vw, 140px); line-height: 1.05; }
@@ -160,5 +178,6 @@
   .filter-bar .btn { width: 100%; }
   .conf-card__foot { flex-direction: column; }
   .expand { min-height: 44px; }
-  #journals { height: auto; min-height: 100svh; }
+  .page-head__row { align-items: flex-start; }
+  .head-nearest { width: 100%; }
 }

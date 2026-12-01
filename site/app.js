@@ -15,6 +15,7 @@ function fmtBJ(date, raw) {
   const [d, t] = raw.split(" ");
   return bj.slice(0, 10) === d ? `北京 ${bj.slice(5)}` : `北京 ${bj}`;
 }
+// 卡片与页头共用秒级动态倒计时
 function fmtCountdown(ms) {
   if (ms <= 0) return "00:00:00";
   const s = Math.floor(ms / 1000);
@@ -23,15 +24,6 @@ function fmtCountdown(ms) {
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
   return d > 0 ? `${d} 天 ${p2(h)}:${p2(m)}:${p2(sec)}` : `${p2(h)}:${p2(m)}:${p2(sec)}`;
-}
-// 卡片用分钟粒度：避免每秒刷新被读作无暂停的循环，也降低阅读时的视觉噪声
-function fmtCountdownMin(ms) {
-  if (ms <= 0) return "已截稿";
-  const s = Math.floor(ms / 1000);
-  const d = Math.floor(s / 86400);
-  const h = Math.floor((s % 86400) / 3600);
-  const m = Math.floor((s % 3600) / 60);
-  return d > 0 ? `${d} 天 ${p2(h)}:${p2(m)}` : `${p2(h)}:${p2(m)}`;
 }
 function badge(ccf) {
   return `<span class="badge badge--${ccf.toLowerCase()}"><i aria-hidden="true"></i>CCF ${ccf}</span>`;
@@ -60,7 +52,7 @@ function confCard(conf, next, now, wide) {
   const year = `'${String(ed.year).slice(2)}`;
   const site = ed.link ? `<a class="link conf-card__site" href="${esc(ed.link)}" target="_blank" rel="noopener">官网</a>` : "";
   const count = next
-    ? `<div class="countdown"><span class="countdown__num mono" data-countdown-min="${next.event.date.toISOString()}">${fmtCountdownMin(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
+    ? `<div class="countdown"><span class="countdown__num mono" data-countdown="${next.event.date.toISOString()}">${fmtCountdown(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
   const others = conf.editions.filter((e) => e.id !== ed.id).sort((a, b) => b.year - a.year);
   const history = others.length
@@ -103,7 +95,7 @@ function renderJournals() {
     </article>`).join("");
 }
 
-function renderHero() {
+function renderHead() {
   const now = new Date();
   const all = [];
   for (const c of state.data.conferences) {
@@ -114,30 +106,18 @@ function renderHero() {
     }
   }
   all.sort((a, b) => a.ev.date - b.ev.date);
-  const focal = all[0];
-  const body = $("#hero-win-body");
-  const note = $(".hd-note");
-  if (!focal) {
-    body.innerHTML = '<div class="hd-focal"><div class="hd-focal__head"><b>暂无未来截稿</b></div><p class="hd-empty">下届 CFP 发布后自动更新。</p></div>';
+  const box = $("#head-nearest");
+  const f = all[0];
+  if (!f) {
+    box.className = "head-nearest head-nearest--none";
+    box.textContent = "暂无未来截稿 · 下届 CFP 发布后自动更新";
     return;
   }
-  const f = focal;
-  const focalEvs = cardEvents(f.ed);
-  body.innerHTML = `
-    <div class="hd-focal">
-      <div class="hd-focal__head"><b>${esc(f.conf.title)} '${String(f.ed.year).slice(2)}</b><span class="hd-chip hd-chip--${f.conf.ccf.toLowerCase()}">CCF ${f.conf.ccf}</span>${f.conf.star ? '<span class="hd-star">★</span>' : ""}</div>
-      <div class="hd-count"><span class="hd-count__num mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span><span class="hd-count__label">距${f.ev.label}</span></div>
-      ${focalEvs.map((ev) => `<div class="hd-dl"><span>${ev.label.replace("截稿", "")}</span><span class="hd-mono">${fmtAoE(ev.raw)}</span><span class="hd-mono hd-bj">${fmtBJ(ev.date, ev.raw)}</span></div>`).join("")}
-    </div>
-    <div class="hd-rows">
-      ${all.slice(1, 4).map(({ conf, ed, ev }) => `<div class="hd-row"><b>${esc(conf.title)} '${String(ed.year).slice(2)}</b><span>${ev.label}</span><span class="hd-mono">${fmtBJ(ev.date, ev.raw)}</span><span class="hd-chip hd-chip--${conf.ccf.toLowerCase()}">${conf.ccf}</span></div>`).join("")}
-    </div>`;
-  const days = Math.floor((f.ev.date - now) / 86400000);
-  note.innerHTML = `
-    <div class="hd-note__row"><h5>最近截稿</h5><span class="hd-chip" data-step data-step-at="3">${days <= 0 ? "今天" : days + " 天后"}</span></div>
-    <div class="hd-note__line" data-step><i>▸</i><span><b>${esc(f.conf.title)} '${String(f.ed.year).slice(2)}</b> ${f.ev.label}</span></div>
-    <div class="hd-note__line" data-step><i>✓</i><span>${fmtBJ(f.ev.date, f.ev.raw)}</span></div>
-    <div class="hd-note__line" data-step><i>✓</i><span>AoE <b>${f.ev.raw.slice(0, 16)}</b></span></div>`;
+  box.className = "head-nearest";
+  box.innerHTML = `
+    <span class="head-nearest__label">最近截稿</span>
+    <span class="head-nearest__conf">${esc(f.conf.title)} '${String(f.ed.year).slice(2)} ${f.ev.label}</span>
+    <span class="head-nearest__count mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span>`;
 }
 
 function tick() {
@@ -149,14 +129,7 @@ function tick() {
     // reduced motion：只保留天粒度，避免每秒刷新被视为动效
     el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtCountdown(ms);
   });
-  if (expired) { renderConfs(); renderHero(); }
-}
-function tickMin() {
-  const now = new Date();
-  document.querySelectorAll("[data-countdown-min]").forEach((el) => {
-    const ms = new Date(el.dataset.countdownMin) - now;
-    el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtCountdownMin(ms);
-  });
+  if (expired) { renderConfs(); renderHead(); }
 }
 
 function bindFilters() {
@@ -207,12 +180,11 @@ async function init() {
   state.data = await res.json();
   const synced = (state.data.upstream.synced_at || "").slice(0, 10);
   $("#sync-line").innerHTML = `数据来源 ccf-deadlines（MIT）${synced ? " · 同步于&nbsp;" + synced : ""}`;
-  renderHero();
+  renderHead();
   renderConfs();
   renderJournals();
   bindFilters();
   setInterval(tick, 1000);
-  setInterval(tickMin, 10000);
 }
 
 init();
