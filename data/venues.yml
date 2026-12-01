@@ -1,0 +1,63 @@
+# 名单来源：钉钉文档《HPC小组新人landing》
+# star: 组内重点关注（文档中的 ★）
+# 会议 deadline 数据来自 ccfddl/ccf-deadlines（MIT），upstream 指向上游文件路径
+conferences:
+  - {id: sc, title: SC, ccf: A, star: true, upstream: conference/DS/sc.yml}
+  - {id: ppopp, title: PPoPP, ccf: A, star: true, upstream: conference/DS/ppopp.yml}
+  - {id: spaa, title: SPAA, ccf: B, star: false, upstream: conference/DS/spaa.yml}
+  - {id: pact, title: PACT, ccf: B, star: false, upstream: conference/DS/pact.yml}
+  - {id: icpp, title: ICPP, ccf: B, star: true, upstream: conference/DS/icpp.yml}
+  - {id: ics, title: ICS, ccf: B, star: true, upstream: conference/DS/ics.yml}
+  - {id: ipdps, title: IPDPS, ccf: B, star: true, upstream: conference/DS/ipdps.yml}
+  - {id: europar, title: Euro-Par, ccf: B, star: false, upstream: conference/DS/europar.yml}
+  - {id: hpcc, title: HPCC, ccf: C, star: true, upstream: conference/DS/hpcc.yml}
+  - {id: ispa, title: ISPA, ccf: C, star: false, upstream: conference/DS/ispa.yml}
+  - {id: ica3pp, title: ICA3PP, ccf: C, star: true, upstream: conference/DS/ica3pp.yml}
+
+# 期刊：滚动投稿无固定截稿日。cas2025 = 中科院期刊分区表 2025 年 3 月升级版（大类），已逐刊核实
+journals:
+  - id: tpds
+    title: TPDS
+    description: IEEE Transactions on Parallel and Distributed Systems
+    ccf: A
+    star: true
+    cas2025: {category: 计算机科学, zone: 2, top: true}
+    if: 5.9
+    publisher: IEEE
+    link: https://www.computer.org/csdl/journal/td
+  - id: taco
+    title: TACO
+    description: ACM Transactions on Architecture and Code Optimization
+    ccf: A
+    star: false
+    cas2025: {category: 计算机科学, zone: 3, top: false}
+    if: 2.9
+    publisher: ACM
+    link: https://dl.acm.org/journal/taco
+  - id: jpdc
+    title: JPDC
+    description: Journal of Parallel and Distributed Computing
+    ccf: B
+    star: true
+    cas2025: {category: 计算机科学, zone: 3, top: false}
+    if: 3.4
+    publisher: Elsevier
+    link: https://www.sciencedirect.com/journal/journal-of-parallel-and-distributed-computing
+  - id: parco
+    title: Parallel Computing
+    description: Parallel Computing
+    ccf: B
+    star: false
+    cas2025: {category: 计算机科学, zone: 3, top: false}
+    if: 1.1
+    publisher: Elsevier
+    link: https://www.sciencedirect.com/journal/parallel-computing
+  - id: thpc
+    title: THPC
+    description: CCF Transactions on High Performance Computing
+    ccf: C
+    star: true
+    cas2025: {category: 计算机科学, zone: 4, top: false}
+    if: 1.4
+    publisher: Springer
+    link: https://link.springer.com/journal/42514

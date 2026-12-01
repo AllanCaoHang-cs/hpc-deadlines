@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.taste-skill/chrome*
+.taste-skill/*history*.json
+shots/
+.DS_Store
