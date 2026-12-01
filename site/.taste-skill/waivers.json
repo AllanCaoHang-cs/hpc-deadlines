@@ -1,0 +1,22 @@
+[
+  {
+    "check": "copy-headings",
+    "target": "h2#note-h",
+    "reason": "中文页面：会议/期刊是 section 名词，TPDS/TACO 等是刊物简称（产品名），lint 的英文名词词典不识别；声明句是 letters-assemble deal 出的唯一 brand line"
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "h1 定稿「HPC 小组投稿日历」9 个汉字，1440 与 390 均单行适配；检查用 47 个拉丁字符压力测试不代表实际中文内容（gate 文档明示 h1 定稿适配时可 waive）"
+  },
+  {
+    "check": "no-visual",
+    "target": "section#conferences",
+    "reason": "数据工具站：本节内容即产品本体——11 个刊物的实时截稿卡片（倒计时/双时区/等级徽章），是 live data UI 而非装饰；检查器的 visual 定义（img/canvas/kit mock）不覆盖数据网格，hero 已以 mock 窗口展示产品"
+  },
+  {
+    "check": "no-visual",
+    "target": "section#journals",
+    "reason": "期刊节为规格表式数据卡（CCF 等级 + 中科院 2025 分区 + IF），属 copy.md 允许的 specs table 类无图节；数据本身即内容，非装饰缺失"
+  }
+]

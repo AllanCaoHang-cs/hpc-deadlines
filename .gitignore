@@ -6,4 +6,5 @@ __pycache__/
 .taste-skill/probe.mjs
 site/.taste-skill/consistency/
 shots/
-.DS_Store
+.DS_Store.taste-skill/build.json
+.taste-skill/gate/
