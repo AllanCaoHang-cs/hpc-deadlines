@@ -141,14 +141,15 @@
 .head-nearest__count { font: 500 20px/1 var(--font-mono); color: var(--p-accent); letter-spacing: -0.02em; white-space: nowrap; }
 .head-nearest--none { font-size: 14px; color: var(--muted); }
 
-.section--util { height: auto; min-height: 0; --padt: 40px; --padb: 56px; }
+main > section.section--util { height: auto; min-height: 0; --padt: 40px; --padb: 56px; }
+main > section.section--util > .wrap { height: auto; }
 .section-head--sm { margin-bottom: 20px; }
 .section-head--sm h2 { font: var(--display-weight) 26px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 0; }
 .section-sub { font-size: 14px; color: var(--muted); margin: 6px 0 0; max-width: 72ch; }
 
-.bitlab { display: inline-flex; align-items: center; gap: 8px; }
-.bitlab-mark { flex: none; }
-.bitlab span { font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: -0.02em; }
+.bitlab { display: inline-flex; align-items: center; gap: 9px; }
+.bitlab-mark { flex: none; width: 28px; height: auto; }
+.bitlab span { font: var(--display-weight) 19px/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
 
 /* kit 的 14.5vw 为短名设计；HPC Deadlines 13 字符需收小以守住右线 */
 .close__word { font-size: clamp(44px, 9.5vw, 140px); line-height: 1.05; }
