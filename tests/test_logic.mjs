@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf } from "../site/logic.js";
+import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf, fmtConfDateCN } from "../site/logic.js";
 
 // 时区换算：AoE 截止 = 北京次日 19:59
 const d = deadlineToUTC("2026-12-07 23:59:59", "AoE");
@@ -67,5 +67,11 @@ assert.equal(estimateNext(conf).year, 2028); // 已有 2027 届 → 预估 2028
 // 单会议日历
 const one = buildICSForConf(conf, now);
 assert.ok(one.includes("BEGIN:VCALENDAR") && one.includes("ICS '27"));
+
+// 中文会期
+assert.equal(fmtConfDateCN("June 5-8, 2027"), "2027年6月5–8日");
+assert.equal(fmtConfDateCN("June 5 - June 11, 2027"), "2027年6月5–11日");
+assert.equal(fmtConfDateCN("October 29 - November 2, 2026"), "2026年10月29日–11月2日");
+assert.equal(fmtConfDateCN("Mar 20-24, 2027"), "2027年3月20–24日");
 
 console.log("LOGIC-OK");

@@ -124,6 +124,29 @@ export function parseConfStart(dateStr) {
   return new Date(Date.UTC(+y[1], mon, +m[2]));
 }
 
+// 英文会期 → 中文写法，如 "June 5-8, 2027" → "2027年6月5–8日"
+export function fmtConfDateCN(s) {
+  if (!s) return "";
+  const y = /(\d{4})/.exec(s);
+  const pairs = [...s.matchAll(/([A-Za-z]{3,})\s+(\d{1,2})/g)];
+  if (!y || !pairs.length) return s;
+  const m1 = MONTHS[pairs[0][1].toLowerCase().slice(0, 3)];
+  if (m1 === undefined) return s;
+  const d1 = +pairs[0][2];
+  const year = +y[1];
+  const rangeM = /([A-Za-z]{3,})\s+(\d{1,2})\s*[-–]\s*(\d{1,2})/.exec(s);
+  if (rangeM) return `${year}年${m1 + 1}月${d1}–${+rangeM[3]}日`;
+  if (pairs.length >= 2) {
+    const m2 = MONTHS[pairs[1][1].toLowerCase().slice(0, 3)];
+    const d2 = +pairs[1][2];
+    if (m2 !== undefined) {
+      if (m2 === m1) return `${year}年${m1 + 1}月${d1}–${d2}日`;
+      return `${year}年${m1 + 1}月${d1}日–${m2 + 1}月${d2}日`;
+    }
+  }
+  return `${year}年${m1 + 1}月${d1}日`;
+}
+
 const PHASE_LABEL = {
   abstract_deadline: "待提交", deadline: "待提交",
   rebuttal_deadline: "待 Rebuttal", decision_deadline: "待通知", conference: "待开会",
