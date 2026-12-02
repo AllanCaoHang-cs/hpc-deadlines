@@ -56,6 +56,13 @@ function fmtHour(ms) {
   if (h > 0) return `${h} 时`;
   return `${m} 分`;
 }
+function fmtMin(ms) {
+  if (ms <= 0) return "已截稿";
+  const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+  if (d > 0) return `${d} 天 ${h} 时 ${m} 分`;
+  if (h > 0) return `${h} 时 ${m} 分`;
+  return `${m} 分`;
+}
 function badge(ccf) { return `<span class="badge badge--${ccf.toLowerCase()}"><i aria-hidden="true"></i>CCF ${ccf}</span>`; }
 function starEl(star) { return star ? '<span class="star" role="img" aria-label="组内重点关注">★</span>' : ""; }
 const LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
@@ -242,10 +249,16 @@ function renderHead() {
   const all = [];
   for (const c of state.data.conferences) for (const ed of c.editions) for (const ev of cardEvents(ed)) if (ev.date > now) all.push({ conf: c, ed, ev });
   all.sort((a, b) => a.ev.date - b.ev.date);
-  const box = $("#head-nearest"), f = all[0];
-  if (!f) { box.className = "head-nearest head-nearest--none"; box.textContent = "暂无未来截稿 · 下届 CFP 发布后自动更新"; return; }
+  const box = $("#head-nearest"), top = all.slice(0, 3);
+  if (!top.length) { box.className = "head-nearest head-nearest--none"; box.textContent = "暂无未来截稿 · 下届 CFP 发布后自动更新"; return; }
   box.className = "head-nearest";
-  box.innerHTML = `<span class="head-nearest__label">最近截稿</span><span class="head-nearest__conf">${esc(f.conf.title)} '${String(f.ed.year).slice(2)} ${f.ev.label}</span><span class="head-nearest__count mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span>`;
+  box.innerHTML = top.map((f, i) => {
+    const cd = i === 0
+      ? `<span class="hn-count mono" data-countdown="${f.ev.date.toISOString()}">${fmtCountdown(f.ev.date - now)}</span>`
+      : `<span class="hn-count mono" data-countdown-min="${f.ev.date.toISOString()}">${fmtMin(f.ev.date - now)}</span>`;
+    const label = i === 0 ? '<span class="hn-label">最近截稿</span>' : "";
+    return `<button class="hn-item" type="button" data-conf="${f.conf.id}" style="--i:${i}" aria-label="查看 ${esc(f.conf.title)} 详情">${label}<span class="hn-conf">${esc(f.conf.title)} '${String(f.ed.year).slice(2)} ${f.ev.label}</span>${cd}</button>`;
+  }).join("");
 }
 
 function tick() {
@@ -264,6 +277,10 @@ function tickHour() {
     const ms = new Date(el.dataset.countdownHour) - now;
     el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtHour(ms);
     if (el.parentElement) el.parentElement.className = `countdown countdown--${urgency(ms)}`;
+  });
+  document.querySelectorAll("[data-countdown-min]").forEach((el) => {
+    const ms = new Date(el.dataset.countdownMin) - now;
+    el.textContent = reduceMotion ? (ms <= 0 ? "已截稿" : `${Math.floor(ms / 86400000)} 天`) : fmtMin(ms);
   });
 }
 
@@ -298,6 +315,7 @@ function bindFilters() {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-journal]")) { e.preventDefault(); openJournal(e.target.dataset.journal); }
   });
   $("#export-ics").addEventListener("click", () => downloadICS(buildICS(state.data.conferences), "hpc-deadlines.ics"));
+  $("#head-nearest").addEventListener("click", (e) => { const it = e.target.closest("[data-conf]"); if (it) openConf(it.dataset.conf); });
   // 目录筛选
   $("#cat-search").addEventListener("input", (e) => { catState.q = e.target.value; renderCatalog(); });
   $("#cat-domain").addEventListener("change", (e) => { catState.domain = e.target.value; renderCatalog(); });
