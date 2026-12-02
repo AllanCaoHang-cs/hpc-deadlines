@@ -3,6 +3,7 @@
 
 :root {
   --rank-a: #ff6b52; --rank-b: #f5a524; --rank-c: #4cc38a; --star: #ff6b52;
+  --urg-attention: #e0b341;
   --ly-cut: 28px;
 }
 .ground-inverse { --rank-a: #d92d20; --rank-b: #b45309; --rank-c: #067647; --star: #b42318; }
@@ -145,11 +146,12 @@
 
 /* 工具站布局：紧凑页头 + 内容节高度随内容（首屏直达会议网格） */
 .page-head { padding: calc(var(--nav) + 40px) 0 8px; }
-.page-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.page-head__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .page-head h1 { font: var(--display-weight) clamp(30px, 4vw, 44px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
 .page-head__lead { font-size: 16px; color: var(--muted); margin: 8px 0 0; }
 .page-head__meta { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
 .head-nearest { display: flex; flex-direction: column; gap: 6px; min-width: 320px; }
+.hn-title { font-size: 12px; color: var(--muted); margin: 0 0 2px 2px; }
 .hn-item { display: flex; align-items: baseline; gap: 8px; padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; font: inherit; opacity: calc(1 - var(--i) * 0.28); transition: opacity 150ms var(--ease), border-color 150ms var(--ease); }
 .head-nearest:hover .hn-item, .hn-item:focus-visible { opacity: 1; }
 .hn-item:hover { border-color: var(--p-accent); }
@@ -277,6 +279,7 @@ html[data-theme="light"] {
   --p-inv-bg: #18191b; --p-inv-surface: #222427; --p-inv-ink: #eff0f1; --p-inv-muted: #9c9ea3;
   --p-inv-accent: #ff6b52; --p-inv-accent-ink: #18191b; --p-inv-action: #ff6b52; --p-inv-action-ink: #18191b;
   --rank-a: #d92d20; --rank-b: #b45309; --rank-c: #067647; --star: #b42318;
+  --urg-attention: #b45309;
 }
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-theme="light"] .ground-inverse { --rank-a: #ff6b52; --rank-b: #f5a524; --rank-c: #4cc38a; --star: #ff6b52; }
@@ -336,3 +339,12 @@ html[data-theme="light"] .corner-tab { color: #fff; }
   .cat-table td, .cat-table th { padding: 6px 6px; }
   .to-top { right: 16px; bottom: 16px; }
 }
+
+/* ---------- 筛选 chip 与角标同色 ---------- */
+.chip--a, .chip--b, .chip--c { display: inline-flex; align-items: center; }
+.chip--a::before, .chip--b::before, .chip--c::before { content: ""; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; flex: none; }
+.chip--a::before { background: var(--rank-a); }
+.chip--b::before { background: var(--rank-b); }
+.chip--c::before { background: var(--rank-c); }
+.chip--star .star-i { color: var(--star); }
+.conf-card__titlerow .star, .conf-card__head--row .star { flex: none; }

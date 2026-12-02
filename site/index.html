@@ -83,7 +83,6 @@
       <div class="page-head__row">
         <div class="page-head__intro">
           <h1>HPC 小组投稿日历</h1>
-          <p class="page-head__lead">11 个会议 · 5 个期刊 · AoE 与北京时间双显示</p>
         </div>
         <div class="head-nearest" id="head-nearest" aria-live="polite"></div>
       </div>
@@ -91,12 +90,8 @@
     </div>
   </header>
 
-  <section class="section section--util" id="conferences" data-view-panel="conferences" aria-labelledby="conf-h">
+  <section class="section section--util" id="conferences" data-view-panel="conferences" aria-label="会议截稿">
     <div class="wrap">
-      <div class="section-head section-head--sm">
-        <h2 id="conf-h">会议截稿</h2>
-        <p class="section-sub">按最近截稿日排序，★ 为组内重点关注。</p>
-      </div>
       <div class="filter-bar" role="group" aria-label="筛选会议">
         <div class="search-field">
           <label class="t-label" for="conf-search">搜索</label>
@@ -104,11 +99,11 @@
         </div>
         <div class="chips" role="group" aria-label="CCF 等级">
           <button class="chip is-on" type="button" data-ccf="all" aria-pressed="true">全部</button>
-          <button class="chip" type="button" data-ccf="A" aria-pressed="false">CCF A</button>
-          <button class="chip" type="button" data-ccf="B" aria-pressed="false">CCF B</button>
-          <button class="chip" type="button" data-ccf="C" aria-pressed="false">CCF C</button>
+          <button class="chip chip--a" type="button" data-ccf="A" aria-pressed="false">CCF A</button>
+          <button class="chip chip--b" type="button" data-ccf="B" aria-pressed="false">CCF B</button>
+          <button class="chip chip--c" type="button" data-ccf="C" aria-pressed="false">CCF C</button>
         </div>
-        <button class="chip chip--toggle" type="button" id="star-toggle" aria-pressed="false">★ 重点</button>
+        <button class="chip chip--toggle chip--star" type="button" id="star-toggle" aria-pressed="false"><span class="star-i">★</span> 重点</button>
         <button class="chip chip--toggle" type="button" id="upcoming-toggle" aria-pressed="false">只看未截稿</button>
         <button class="chip chip--toggle" type="button" id="fav-toggle" aria-pressed="false">♥ 收藏</button>
         <label class="sort-field"><span class="t-label">排序</span>
@@ -127,12 +122,8 @@
     </div>
   </section>
 
-  <section class="section section--util" id="journals" data-view-panel="journals" hidden aria-labelledby="journal-h">
+  <section class="section section--util" id="journals" data-view-panel="journals" hidden aria-label="期刊">
     <div class="wrap">
-      <div class="section-head section-head--sm">
-        <h2 id="journal-h">期刊</h2>
-        <p class="section-sub">滚动投稿，无固定截稿日。</p>
-      </div>
       <div class="filter-bar">
         <label class="sort-field"><span class="t-label">排序</span>
           <select id="journal-sort">
