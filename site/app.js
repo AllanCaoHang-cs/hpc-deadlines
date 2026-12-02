@@ -152,7 +152,7 @@ function openConf(id) {
   const nextIdx = pts.findIndex((p) => p.date > now);
   const tl = pts.map((p, i) => {
     const past = p.date <= now, isNext = i === nextIdx;
-    const stateTxt = past ? "已过" : isNext ? `<span class="mono tl-count" data-countdown="${p.date.toISOString()}">${fmtCountdown(p.date - now)}</span>` : "未到";
+    const stateTxt = past ? "已过" : isNext ? `<span class="mono tl-count" data-countdown="${p.date.toISOString()}">${fmtCountdown(p.date - now)}</span>` : `<span class="tl-days">${Math.round((p.date - now) / 86400000)} 天</span>`;
     const dateStr = p.key === "conference" ? `${fmtConfDateCN(p.raw)}（${esc(p.raw)}）` : `${fmtAoE(p.raw)} · ${fmtBJ(p.date, p.raw)}`;
     return `<li class="tl-item${past ? " is-past" : ""}${isNext ? " is-next" : ""}"><span class="tl-dot" aria-hidden="true"></span><div class="tl-body"><span class="tl-label">${esc(p.label)}</span><span class="tl-date mono">${dateStr}</span></div><span class="tl-state">${stateTxt}</span></li>`;
   }).join("");
