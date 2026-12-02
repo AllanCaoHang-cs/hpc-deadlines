@@ -84,10 +84,10 @@
         <div class="page-head__intro">
           <h1>HPC 小组投稿日历</h1>
           <div class="pills" id="head-pills"></div>
+          <p class="page-head__meta" id="sync-line">数据来源 ccf-deadlines（MIT）</p>
         </div>
         <div class="head-nearest" id="head-nearest" aria-live="polite"></div>
       </div>
-      <p class="page-head__meta" id="sync-line">数据来源 ccf-deadlines（MIT）</p>
     </div>
   </header>
 
@@ -98,11 +98,11 @@
           <label class="t-label" for="conf-search">搜索</label>
           <input id="conf-search" type="search" placeholder="会议名或全称" autocomplete="off">
         </div>
-        <div class="chips" role="group" aria-label="CCF 等级">
+        <div class="chips" role="group" aria-label="CCF 等级（可多选）">
           <button class="chip is-on" type="button" data-ccf="all" aria-pressed="true">全部</button>
-          <button class="chip chip--a" type="button" data-ccf="A" aria-pressed="false">CCF A</button>
-          <button class="chip chip--b" type="button" data-ccf="B" aria-pressed="false">CCF B</button>
-          <button class="chip chip--c" type="button" data-ccf="C" aria-pressed="false">CCF C</button>
+          <button class="chip chip--a" type="button" data-ccf="A" aria-pressed="false" title="可多选">CCF A</button>
+          <button class="chip chip--b" type="button" data-ccf="B" aria-pressed="false" title="可多选">CCF B</button>
+          <button class="chip chip--c" type="button" data-ccf="C" aria-pressed="false" title="可多选">CCF C</button>
         </div>
         <button class="chip chip--toggle chip--star" type="button" id="star-toggle" aria-pressed="false"><span class="star-i">★</span> 重点</button>
         <button class="chip chip--toggle" type="button" id="upcoming-toggle" aria-pressed="false">只看未截稿</button>
@@ -157,11 +157,11 @@
           <button class="chip" type="button" data-cat-type="journals" aria-pressed="false">期刊</button>
           <button class="chip" type="button" data-cat-type="conferences" aria-pressed="false">会议</button>
         </div>
-        <div class="chips" role="group" aria-label="CCF 等级">
+        <div class="chips" role="group" aria-label="CCF 等级（可多选）">
           <button class="chip is-on" type="button" data-cat-rank="all" aria-pressed="true">全部等级</button>
-          <button class="chip" type="button" data-cat-rank="A" aria-pressed="false">A</button>
-          <button class="chip" type="button" data-cat-rank="B" aria-pressed="false">B</button>
-          <button class="chip" type="button" data-cat-rank="C" aria-pressed="false">C</button>
+          <button class="chip" type="button" data-cat-rank="A" aria-pressed="false" title="可多选">A</button>
+          <button class="chip" type="button" data-cat-rank="B" aria-pressed="false" title="可多选">B</button>
+          <button class="chip" type="button" data-cat-rank="C" aria-pressed="false" title="可多选">C</button>
         </div>
       </div>
       <div id="catalog-body"></div>

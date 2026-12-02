@@ -26,6 +26,9 @@ assert.equal(filterConfs([conf, past], {}, now).length, 2); // 默认全部显�
 assert.equal(filterConfs([conf, past], { upcomingOnly: true }, now).length, 1);
 assert.equal(filterConfs([conf, past], { starOnly: true }, now).length, 1);
 assert.equal(filterConfs([conf, past], { ccf: "A" }, now).length, 0);
+assert.equal(filterConfs([conf, past], { ccf: ["B", "C"] }, now).length, 2); // 多选
+assert.equal(filterConfs([conf, past], { ccf: ["A", "C"] }, now).length, 1);
+assert.equal(filterConfs([conf, past], { ccf: [] }, now).length, 2); // 空 = 全部
 assert.equal(filterConfs([conf, past], { query: "supercomputing" }, now).length, 1);
 
 const ics = buildICS([conf], now);

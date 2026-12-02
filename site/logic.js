@@ -53,11 +53,12 @@ export function nextDeadline(conf, now = new Date()) {
 
 export function filterConfs(confs, { ccf = "all", starOnly = false, query = "", upcomingOnly = false } = {}, now = new Date()) {
   const q = query.trim().toLowerCase();
+  const ranks = Array.isArray(ccf) ? ccf : ccf && ccf !== "all" ? [ccf] : [];
   const latestDate = (c) => Math.max(...c.editions.flatMap((ed) => editionEvents(ed).map((ev) => ev.date.getTime())));
   return confs
     .map((c) => ({ conf: c, next: nextDeadline(c, now) }))
     .filter(({ conf, next }) => {
-      if (ccf !== "all" && conf.ccf !== ccf) return false;
+      if (ranks.length && !ranks.includes(conf.ccf)) return false;
       if (starOnly && !conf.star) return false;
       if (q && !(conf.title.toLowerCase().includes(q) || conf.description.toLowerCase().includes(q))) return false;
       if (upcomingOnly && !next) return false;

@@ -1,6 +1,6 @@
 import { beijingString, editionEvents, nextDeadline, filterConfs, latestEdition, buildICS, urgency, confPhase, estimateNext, buildICSForConf, parseConfStart, fmtConfDateCN } from "./logic.js";
 
-const state = { data: null, ccf: "all", starOnly: false, upcomingOnly: false, favOnly: false, query: "", sort: "time", jsort: "rank" };
+const state = { data: null, ccf: [], starOnly: false, upcomingOnly: false, favOnly: false, query: "", sort: "time", jsort: "rank" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -213,7 +213,7 @@ function openJournal(id) {
 
 // ---------- CCF 目录 ----------
 let catalog = null;
-const catState = { q: "", rank: "all", type: "all", domain: "1" };
+const catState = { q: "", rank: [], type: "all", domain: "1" };
 function renderCatalog() {
   if (!catalog) return;
   const q = catState.q.toLowerCase();
@@ -222,7 +222,7 @@ function renderCatalog() {
     if (catState.domain !== "all" && String(dom.id) !== catState.domain) continue;
     const groups = [];
     for (const rank of ["A", "B", "C"]) {
-      if (catState.rank !== "all" && catState.rank !== rank) continue;
+      if (catState.rank.length && !catState.rank.includes(rank)) continue;
       for (const type of ["conferences", "journals"]) {
         if (catState.type !== "all" && catState.type !== type) continue;
         const items = (dom[type][rank] || []).filter((it) => !q || (it.abbr || "").toLowerCase().includes(q) || (it.full_name || "").toLowerCase().includes(q));
@@ -297,8 +297,11 @@ function tickHour() {
 // ---------- 绑定 ----------
 function bindFilters() {
   document.querySelectorAll("[data-ccf]").forEach((btn) => btn.addEventListener("click", () => {
-    state.ccf = btn.dataset.ccf;
-    document.querySelectorAll("[data-ccf]").forEach((b) => { const on = b === btn; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
+    const v = btn.dataset.ccf;
+    if (v === "all") state.ccf = [];
+    else if (state.ccf.includes(v)) state.ccf = state.ccf.filter((x) => x !== v);
+    else state.ccf = [...state.ccf, v];
+    document.querySelectorAll("[data-ccf]").forEach((b) => { const on = b.dataset.ccf === "all" ? !state.ccf.length : state.ccf.includes(b.dataset.ccf); b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
     renderConfs();
   }));
   const bindToggle = (id, key) => { const btn = $(id); btn.addEventListener("click", () => { state[key] = !state[key]; btn.classList.toggle("is-on", state[key]); btn.setAttribute("aria-pressed", String(state[key])); renderConfs(); }); };
@@ -330,8 +333,11 @@ function bindFilters() {
   $("#cat-search").addEventListener("input", (e) => { catState.q = e.target.value; renderCatalog(); });
   $("#cat-domain").addEventListener("change", (e) => { catState.domain = e.target.value; renderCatalog(); });
   document.querySelectorAll("[data-cat-rank]").forEach((b) => b.addEventListener("click", () => {
-    catState.rank = b.dataset.catRank;
-    document.querySelectorAll("[data-cat-rank]").forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    const v = b.dataset.catRank;
+    if (v === "all") catState.rank = [];
+    else if (catState.rank.includes(v)) catState.rank = catState.rank.filter((x) => x !== v);
+    else catState.rank = [...catState.rank, v];
+    document.querySelectorAll("[data-cat-rank]").forEach((x) => { const on = x.dataset.catRank === "all" ? !catState.rank.length : catState.rank.includes(x.dataset.catRank); x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
     renderCatalog();
   }));
   document.querySelectorAll("[data-cat-type]").forEach((b) => b.addEventListener("click", () => {
