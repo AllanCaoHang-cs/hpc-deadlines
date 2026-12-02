@@ -284,6 +284,15 @@ html[data-theme="light"] .countdown--attention .countdown__num { color: #b45309;
 html[data-theme="light"] .phase--conf { color: #2563eb; background: color-mix(in oklab, #2563eb 14%, transparent); }
 html[data-theme="light"] .ground-inverse .phase--conf { color: #8fb8e8; background: color-mix(in oklab, #5b9dd9 20%, transparent); }
 html[data-theme="light"] .ground-inverse .countdown--attention .countdown__num { color: #e0b341; }
+/* ---------- CCF 等级角标 ---------- */
+.conf-card, .journal-card { position: relative; overflow: hidden; padding-top: 40px; }
+.corner-tab { position: absolute; top: 0; left: 0; z-index: 1; padding: 5px 12px 6px; border-radius: 0 0 10px 0; font: 700 13px/1 var(--font-mono); color: #1a1a1a; letter-spacing: .03em; }
+.tab--a { background: var(--rank-a); }
+.tab--b { background: var(--rank-b); }
+.tab--c { background: var(--rank-c); }
+.tab-star { font-size: 11px; }
+html[data-theme="light"] .corner-tab { color: #fff; }
+
 /* ---------- 收藏按钮 ---------- */
 .fav-btn { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; }
 .fav-btn:hover { color: var(--p-accent); border-color: var(--p-accent); }
