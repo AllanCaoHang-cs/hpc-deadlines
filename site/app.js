@@ -83,8 +83,8 @@ function confCard(conf, next, now, wide) {
   const when = `<div class="conf-when"><span class="conf-when__date" title="${esc(ed.date)}">${CAL_ICON}${esc(fmtConfDateCN(ed.date))}</span>${ed.place ? `<span class="conf-when__place">${PIN_ICON}${esc(ed.place)}</span>` : ""}</div>`;
   return `<article class="card conf-card ${wide ? "span-6" : "span-4"}" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
     <div class="conf-card__head">
-      <div class="conf-card__titlerow"><h3>${esc(conf.title)} <span class="year">${year}</span></h3><span class="conf-card__icons">${favBtn(conf.id)}${link}</span></div>
-      <div class="conf-card__tags">${badge(conf.ccf)}${starEl(conf.star)}${phaseBadge(conf, now)}</div>
+      <div class="conf-card__titlerow"><h3>${esc(conf.title)} <span class="year">${year}</span></h3>${phaseBadge(conf, now)}<span class="conf-card__icons">${favBtn(conf.id)}${link}</span></div>
+      <div class="conf-card__tags">${badge(conf.ccf)}${starEl(conf.star)}</div>
     </div>
     <p class="conf-card__desc">${esc(conf.description)}</p>
     ${count}
@@ -123,10 +123,7 @@ function sortedJournals() {
 function renderJournals() {
   $("#journal-grid").innerHTML = sortedJournals().map((j, i) => `
     <article class="card journal-card ${i >= 3 ? "span-6" : "span-4"}" data-journal="${j.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(j.title)} 详情">
-      <div class="conf-card__head">
-        <div class="conf-card__titlerow"><h3>${esc(j.title)}</h3><span class="conf-card__icons">${favBtn(j.id)}<a class="conf-link" href="${esc(j.link)}" target="_blank" rel="noopener" aria-label="${esc(j.title)} 官网" title="官网">${LINK_ICON}</a></span></div>
-        <div class="conf-card__tags">${badge(j.ccf)}${starEl(j.star)}</div>
-      </div>
+      <div class="conf-card__head conf-card__head--row">${badge(j.ccf)}${starEl(j.star)}<h3>${esc(j.title)}</h3><span class="conf-card__icons">${favBtn(j.id)}<a class="conf-link" href="${esc(j.link)}" target="_blank" rel="noopener" aria-label="${esc(j.title)} 官网" title="官网">${LINK_ICON}</a></span></div>
       <p class="conf-card__desc">${esc(j.description)}</p>
       <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
       <p class="journal-meta">IF ${j.if} · ${esc(j.publisher)} · 滚动投稿，无固定截稿日</p>
