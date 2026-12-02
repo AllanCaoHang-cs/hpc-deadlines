@@ -85,8 +85,10 @@ function confCard(conf, next, now, wide) {
   const ed = next ? next.edition : latestEdition(conf);
   const events = cardEvents(ed).slice(0, 3);
   const year = `'${String(ed.year).slice(2)}`;
+  const ms = next ? next.event.date - now : 0;
+  const live = next && ms <= 5 * 86400000; // ≤5 天转为秒级动态
   const count = next
-    ? `<div class="countdown countdown--${urgency(next.event.date - now)}"><span class="countdown__num mono" data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(next.event.date - now)}</span><span class="countdown__label">距${next.event.label}</span></div>`
+    ? `<div class="countdown countdown--${urgency(ms)}"><span class="countdown__num mono" ${live ? `data-countdown="${next.event.date.toISOString()}">${fmtCountdown(ms)}` : `data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(ms)}`}</span><span class="countdown__label">距${next.event.label}</span></div>`
     : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
   const link = ed.link ? `<a class="conf-link" href="${esc(ed.link)}" target="_blank" rel="noopener" aria-label="${esc(conf.title)} 官网" title="官网">${LINK_ICON}</a>` : "";
   const when = `<div class="conf-when"><span class="conf-when__date" title="${esc(ed.date)}">${CAL_ICON}${esc(fmtConfDateCN(ed.date))}</span>${ed.place ? `<span class="conf-when__place">${PIN_ICON}${esc(ed.place)}</span>` : ""}</div>`;
@@ -247,6 +249,11 @@ function populateDomainSelect() {
 }
 
 // ---------- 页头最近截稿 ----------
+function renderPills(catCount) {
+  const nc = state.data.conferences.length, nj = state.data.journals.length;
+  $("#head-pills").innerHTML = `<span class="pill"><b>${nc}</b> 会议</span><span class="pill"><b>${nj}</b> 期刊</span>` + (catCount ? `<span class="pill"><b>${catCount}</b> 目录条目</span>` : "");
+}
+
 function renderHead() {
   const now = new Date();
   const all = [];
@@ -348,8 +355,12 @@ async function init() {
   state.data = await res.json();
   const synced = (state.data.upstream.synced_at || "").slice(0, 10);
   $("#sync-line").innerHTML = `数据来源 ccf-deadlines（MIT）${synced ? " · 同步于&nbsp;" + synced : ""}`;
-  renderHead(); renderConfs(); renderJournals(); bindFilters();
-  fetch("catalog.json").then((r) => r.json()).then((c) => { catalog = c; populateDomainSelect(); renderCatalog(); }).catch(() => {});
+  renderHead(); renderConfs(); renderJournals(); renderPills(); bindFilters();
+  fetch("catalog.json").then((r) => r.json()).then((c) => {
+    catalog = c; populateDomainSelect(); renderCatalog();
+    const total = c.domains.reduce((s, d) => s + ["A", "B", "C"].reduce((t, r) => t + (d.journals[r] || []).length + (d.conferences[r] || []).length, 0), 0);
+    renderPills(total);
+  }).catch(() => {});
   document.querySelectorAll("[data-view]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); showView(el.dataset.view); }));
   window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
   showView(location.hash.slice(1) || "conferences");

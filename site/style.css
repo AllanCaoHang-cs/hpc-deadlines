@@ -146,7 +146,10 @@
 
 /* 工具站布局：紧凑页头 + 内容节高度随内容（首屏直达会议网格） */
 .page-head { padding: calc(var(--nav) + 40px) 0 8px; }
-.page-head__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.page-head__row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.pill { font-size: 13px; color: var(--ink); border: 1px solid var(--line-strong); border-radius: 20px; padding: 5px 13px; }
+.pill b { color: var(--p-accent); font-weight: 600; }
 .page-head h1 { font: var(--display-weight) clamp(30px, 4vw, 44px)/1.05 var(--font-display); letter-spacing: var(--display-tracking); margin: 0; }
 .page-head__lead { font-size: 16px; color: var(--muted); margin: 8px 0 0; }
 .page-head__meta { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
@@ -289,12 +292,11 @@ html[data-theme="light"] .ground-inverse .phase--conf { color: #8fb8e8; backgrou
 html[data-theme="light"] .ground-inverse .countdown--attention .countdown__num { color: #e0b341; }
 /* ---------- CCF 等级角标 ---------- */
 .conf-card, .journal-card { position: relative; overflow: hidden; padding-top: 40px; }
-.corner-tab { position: absolute; top: 0; left: 0; z-index: 1; padding: 5px 12px 6px; border-radius: 0 0 10px 0; font: 700 13px/1 var(--font-mono); color: #1a1a1a; letter-spacing: .03em; }
-.tab--a { background: var(--rank-a); }
-.tab--b { background: var(--rank-b); }
-.tab--c { background: var(--rank-c); }
+.corner-tab { position: absolute; top: 0; left: 0; z-index: 1; padding: 5px 12px 6px; border-radius: 0 0 10px 0; font: 700 13px/1 var(--font-mono); letter-spacing: .03em; }
+.tab--a { background: color-mix(in oklab, var(--rank-a) 22%, transparent); color: var(--rank-a); }
+.tab--b { background: color-mix(in oklab, var(--rank-b) 22%, transparent); color: var(--rank-b); }
+.tab--c { background: color-mix(in oklab, var(--rank-c) 22%, transparent); color: var(--rank-c); }
 .tab-star { font-size: 11px; }
-html[data-theme="light"] .corner-tab { color: #fff; }
 
 /* ---------- 收藏按钮 ---------- */
 .fav-btn { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: transparent; color: var(--muted); cursor: pointer; }
