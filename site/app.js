@@ -130,6 +130,8 @@ function renderTimeline(rows, now) {
     return;
   }
   const base = timelinePoints(rows[0].conf, now);
+  const bjNow = beijingString(now);
+  const todayShort = `${Number(bjNow.slice(5, 7))}/${Number(bjNow.slice(8, 10))}`;
   const months = [];
   for (let i = 0; i < 12; i++) {
     const d = new Date(Date.UTC(base.start.getUTCFullYear(), base.start.getUTCMonth() + i, 1));
@@ -160,13 +162,15 @@ function renderTimeline(rows, now) {
       : '<span class="tl-empty">未来 12 个月暂无已公布节点</span>';
     return `<div class="tl-row" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
       <div class="tl-name"><span class="badge badge--${conf.ccf.toLowerCase()}"><i aria-hidden="true"></i>${conf.ccf}</span><span class="tl-title">${esc(conf.title)} <span class="year">${yr}</span></span>${starEl(conf.star)}</div>
-      <div class="tl-track" style="--lanes:${lanes}">${gridLines}<span class="tl-now" style="left:${tl.nowPct.toFixed(2)}%" title="今天"></span>${pills}</div>
+      <div class="tl-track" style="--lanes:${lanes}">${gridLines}<span class="tl-now" style="left:${tl.nowPct.toFixed(2)}%" aria-hidden="true"></span>${pills}</div>
       <div class="tl-mob">${mobPills}</div>
     </div>`;
   }).join("");
 
   board.innerHTML = `<div class="tl-head">
+      <span class="tl-today-note">当前时间：<b class="mono">${bjNow}</b>（北京时间）</span>
       <div class="tl-legend">
+        <span class="tl-leg"><i class="tl-dot-now"></i>今天</span>
         <span class="tl-leg"><i class="tl-dot tl-pill--submit"></i>提交</span>
         <span class="tl-leg"><i class="tl-dot tl-pill--rebuttal"></i>Rebuttal</span>
         <span class="tl-leg"><i class="tl-dot tl-pill--notice"></i>通知</span>
@@ -174,7 +178,13 @@ function renderTimeline(rows, now) {
         <span class="tl-leg"><i class="tl-dot tl-pill--est"></i>往届预估</span>
       </div>
     </div>
-    <div class="tl-months"><span class="tl-months__cap">会议（未来 12 个月）</span>${months.map((m) => `<span>${m}</span>`).join("")}</div>
+    <div class="tl-months">
+      <span class="tl-months__cap">会议（未来 12 个月）</span>
+      <div class="tl-months__axis">
+        ${months.map((m) => `<span>${m}</span>`).join("")}
+        <span class="tl-now-tag" style="left:${base.nowPct.toFixed(2)}%;--p:${base.nowPct.toFixed(2)}%">今天 ${todayShort}</span>
+      </div>
+    </div>
     <div class="tl-rows">${rowsHtml}</div>`;
 }
 
