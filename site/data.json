@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T08:25:59+00:00",
+  "generated_at": "2026-12-03T15:31:45+00:00",
   "upstream": {
     "repo": "ccfddl/ccf-deadlines",
-    "commit": "67bf05c076936d0be6348f3b2e95a8df103fdf0d",
-    "synced_at": "2026-12-03T05:50:48+00:00"
+    "commit": "9ab3cd4de314801a58ad14e1c1b4c0276bdd8f47",
+    "synced_at": "2026-12-03T15:10:11+00:00"
   },
   "conferences": [
     {
@@ -94,6 +94,22 @@
             {
               "abstract_deadline": "2026-04-01 23:59:59",
               "deadline": "2026-04-08 23:59:59"
+            }
+          ]
+        },
+        {
+          "year": 2027,
+          "id": "sc27",
+          "link": "https://sc27.supercomputing.org/",
+          "timezone": "AoE",
+          "date": "November 14-19, 2027",
+          "place": "Denver, Colorado, USA",
+          "timeline": [
+            {
+              "abstract_deadline": "2027-03-25 23:59:59",
+              "deadline": "2027-04-01 23:59:59",
+              "rebuttal_deadline": "2027-06-03 23:59:59",
+              "decision_deadline": "2027-07-01 23:59:59"
             }
           ]
         }
