@@ -102,6 +102,7 @@
         <button class="chip chip--toggle chip--star" type="button" id="star-toggle" aria-pressed="false"><span class="star-i">★</span> 重点</button>
         <button class="chip chip--toggle" type="button" id="upcoming-toggle" aria-pressed="false">只看未截稿</button>
         <button class="chip chip--toggle" type="button" id="fav-toggle" aria-pressed="false">♥ 收藏</button>
+        <button class="chip chip--toggle" type="button" id="custom-conf-toggle" aria-pressed="false" hidden>+ 自选</button>
         <label class="sort-field"><span class="t-label">排序</span>
           <select id="conf-sort">
             <option value="time">按截稿时间</option>
@@ -136,6 +137,7 @@
             <option value="name">按名称</option>
           </select>
         </label>
+        <button class="chip chip--toggle" type="button" id="custom-jour-toggle" aria-pressed="false" hidden>+ 自选</button>
       </div>
       <div class="grid journal-grid" id="journal-grid" data-visual></div>
       <p class="t-small muted journal-note">中科院期刊分区表 2025 年 3 月升级版（大类与小类）；IF 为最新 JCR 影响因子；审稿周期与 OA 模式来源于各期刊官网及公开统计，仅供参考。</p>
@@ -145,8 +147,17 @@
   <section class="section section--util" id="catalog" data-view-panel="catalog" hidden aria-labelledby="catalog-h">
     <div class="wrap">
       <div class="section-head section-head--sm">
-        <h2 id="catalog-h">CCF 推荐目录</h2>
-        <p class="section-sub">中国计算机学会推荐国际学术会议和期刊目录（2026 年第七版），共 10 个领域。</p>
+        <div class="cat-head-row">
+          <div>
+            <h2 id="catalog-h">CCF 推荐目录</h2>
+            <p class="section-sub">中国计算机学会推荐国际学术会议和期刊目录（2026 年第七版），共 10 个领域。勾选「+ 跟踪」可加入前面会议/期刊列表（保存在本地浏览器，支持分享链接）。</p>
+          </div>
+          <div class="cat-custom-bar" id="cat-custom-bar" hidden>
+            <span class="cat-custom-count" id="cat-custom-count"></span>
+            <button class="btn btn--secondary" type="button" id="copy-custom-link">复制自选分享链接</button>
+            <button class="btn btn--secondary" type="button" id="clear-custom">清空自选</button>
+          </div>
+        </div>
       </div>
       <div class="filter-bar">
         <label class="sort-field"><span class="t-label">领域</span><select id="cat-domain"></select></label>

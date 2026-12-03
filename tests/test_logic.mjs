@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf, fmtConfDateCN, timelinePoints } from "../site/logic.js";
+import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, latestEdition, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf, fmtConfDateCN, timelinePoints } from "../site/logic.js";
 
 // 时区换算：AoE 截止 = 北京次日 19:59
 const d = deadlineToUTC("2026-12-07 23:59:59", "AoE");
@@ -88,5 +88,11 @@ assert.equal(tlFuture.points[0].est, false);
 const tlPast = timelinePoints(dormant, new Date("2026-12-01T04:00:00Z"));
 assert.equal(tlPast.points.length, 1);
 assert.equal(tlPast.points[0].est, true);
+
+// 空届次自选会议容错（无截稿数据时 filterConfs / latestEdition / timelinePoints 不报错）
+const emptyEdConf = { id: "cat:1-conferences-C-1", title: "NOCS", description: "NOCS", ccf: "C", star: false, editions: [] };
+assert.equal(filterConfs([conf, emptyEdConf], {}, now).length, 2);
+assert.equal(latestEdition(emptyEdConf).id, emptyEdConf.id);
+assert.equal(timelinePoints(emptyEdConf, now).points.length, 0);
 
 console.log("LOGIC-OK");

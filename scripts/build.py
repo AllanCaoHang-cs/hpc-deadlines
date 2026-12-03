@@ -105,10 +105,13 @@ def build(root=ROOT):
     out = root / "site/data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    # 完整 CCF 目录（内置数据，MIT）
+    # 完整 CCF 目录（内置数据，MIT）+ 目录截稿索引（自选跟踪用）
     catalog_src = root / "data/ccf-2026.json"
     if catalog_src.exists():
         (root / "site/catalog.json").write_text(catalog_src.read_text())
+    cat_idx_src = upstream_dir / "catalog-index.json"
+    if cat_idx_src.exists():
+        (root / "site/catalog-deadlines.json").write_text(cat_idx_src.read_text())
     # 可订阅日历（全部未来截稿，苹果/安卓/webcal 通用）
     (root / "site/hpc-deadlines.ics").write_bytes(build_ics(data).encode("utf-8"))
     return data

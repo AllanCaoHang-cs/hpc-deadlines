@@ -54,7 +54,10 @@ export function nextDeadline(conf, now = new Date()) {
 export function filterConfs(confs, { ccf = "all", starOnly = false, query = "", upcomingOnly = false } = {}, now = new Date()) {
   const q = query.trim().toLowerCase();
   const ranks = Array.isArray(ccf) ? ccf : ccf && ccf !== "all" ? [ccf] : [];
-  const latestDate = (c) => Math.max(...c.editions.flatMap((ed) => editionEvents(ed).map((ev) => ev.date.getTime())));
+  const latestDate = (c) => {
+    const times = c.editions.flatMap((ed) => editionEvents(ed).map((ev) => ev.date.getTime()));
+    return times.length ? Math.max(...times) : 0;
+  };
   return confs
     .map((c) => ({ conf: c, next: nextDeadline(c, now) }))
     .filter(({ conf, next }) => {
@@ -74,6 +77,7 @@ export function filterConfs(confs, { ccf = "all", starOnly = false, query = "", 
 
 // 数据中最新一届（无未来截稿时卡片展示用）
 export function latestEdition(conf) {
+  if (!conf.editions || !conf.editions.length) return { year: 2026, id: conf.id, link: conf.link || "", timezone: "AoE", date: "", place: "", timeline: [] };
   return conf.editions.reduce((a, b) => (b.year > a.year ? b : a), conf.editions[0]);
 }
 

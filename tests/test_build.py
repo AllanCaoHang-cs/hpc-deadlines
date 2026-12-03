@@ -105,6 +105,11 @@ class TestBuildOutput(unittest.TestCase):
         self.assertTrue(any(t.get("deadline") == "2026-12-07 23:59:59" for t in e27["timeline"]))
         out = json.loads((ROOT / "site/data.json").read_text())
         self.assertEqual(len(out["conferences"]), 11)
+        idx_path = ROOT / "site/catalog-deadlines.json"
+        if (ROOT / "data/upstream/catalog-index.json").exists():
+            self.assertTrue(idx_path.exists())
+            idx = json.loads(idx_path.read_text())
+            self.assertGreater(len(idx), 250)
         ics_text = (ROOT / "site/hpc-deadlines.ics").read_bytes().decode("utf-8")
         self.assertIn("BEGIN:VALARM", ics_text)
         self.assertIn("TRIGGER:-P1D", ics_text)

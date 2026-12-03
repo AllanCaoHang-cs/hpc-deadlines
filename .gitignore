@@ -9,4 +9,5 @@ shots/
 .DS_Store.taste-skill/build.json
 .taste-skill/gate/
 site/catalog.json
+site/catalog-deadlines.json
 site/hpc-deadlines.ics
