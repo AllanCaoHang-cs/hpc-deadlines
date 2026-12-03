@@ -110,7 +110,8 @@
             <option value="name">按名称</option>
           </select>
         </label>
-        <button class="btn btn--secondary" type="button" id="export-ics">导出日历</button>
+        <button class="btn btn--secondary" type="button" id="export-ics" title="导出当前筛选结果（含提前 1 天提醒）">导出筛选 .ics</button>
+        <a class="btn btn--secondary" id="sub-ics" href="webcal://allancaohang-cs.github.io/hpc-deadlines/hpc-deadlines.ics" title="苹果日历等客户端自动订阅全量未来截稿">一键订阅日历</a>
       </div>
       <div class="grid conf-grid" id="conf-grid" data-visual>
         <noscript><p>启用 JavaScript 以查看截稿数据。</p></noscript>
@@ -132,7 +133,7 @@
         </label>
       </div>
       <div class="grid journal-grid" id="journal-grid" data-visual></div>
-      <p class="t-small muted journal-note">中科院期刊分区表 2025 年 3 月升级版（大类）；IF 为最新 JCR 影响因子。分区以投稿时最新版为准。</p>
+      <p class="t-small muted journal-note">中科院期刊分区表 2025 年 3 月升级版（大类与小类）；IF 为最新 JCR 影响因子；审稿周期与 OA 模式来源于各期刊官网及公开统计，仅供参考。</p>
     </div>
   </section>
 

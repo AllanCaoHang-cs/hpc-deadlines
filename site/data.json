@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:50:49+00:00",
+  "generated_at": "2026-12-03T08:25:59+00:00",
   "upstream": {
     "repo": "ccfddl/ccf-deadlines",
     "commit": "67bf05c076936d0be6348f3b2e95a8df103fdf0d",
@@ -1096,10 +1096,22 @@
       "cas2025": {
         "category": "计算机科学",
         "zone": 2,
-        "top": true
+        "top": true,
+        "sub": [
+          {
+            "name": "计算机：理论方法",
+            "zone": 1
+          },
+          {
+            "name": "工程：电子与电气",
+            "zone": 2
+          }
+        ]
       },
       "if": 5.9,
       "publisher": "IEEE",
+      "oa": "混合 OA",
+      "review": "网友经验平均约 7.5 个月（录用率约 25%）",
       "link": "https://www.computer.org/csdl/journal/td",
       "intro": "IEEE 并行与分布式系统汇刊，发表并行算法、体系结构、分布式系统高质量论文。"
     },
@@ -1112,10 +1124,22 @@
       "cas2025": {
         "category": "计算机科学",
         "zone": 3,
-        "top": false
+        "top": false,
+        "sub": [
+          {
+            "name": "计算机：硬件",
+            "zone": 3
+          },
+          {
+            "name": "计算机：理论方法",
+            "zone": 3
+          }
+        ]
       },
       "if": 2.9,
       "publisher": "ACM",
+      "oa": "100% OA（ACM Open）",
+      "review": "官方首轮平均 47 天（录用总周期约 6 个月）",
       "link": "https://dl.acm.org/journal/taco",
       "intro": "ACM 体系结构与代码优化汇刊，聚焦体系结构、编译与代码优化。"
     },
@@ -1128,10 +1152,18 @@
       "cas2025": {
         "category": "计算机科学",
         "zone": 3,
-        "top": false
+        "top": false,
+        "sub": [
+          {
+            "name": "计算机：理论方法",
+            "zone": 3
+          }
+        ]
       },
       "if": 3.4,
       "publisher": "Elsevier",
+      "oa": "混合 OA",
+      "review": "Elsevier 官网平均 24.7 周（约 5.7 个月）",
       "link": "https://www.sciencedirect.com/journal/journal-of-parallel-and-distributed-computing",
       "intro": "并行与分布式计算期刊，覆盖并行/分布式计算理论、设计与应用。"
     },
@@ -1144,10 +1176,18 @@
       "cas2025": {
         "category": "计算机科学",
         "zone": 3,
-        "top": false
+        "top": false,
+        "sub": [
+          {
+            "name": "计算机：理论方法",
+            "zone": 3
+          }
+        ]
       },
       "if": 1.1,
       "publisher": "Elsevier",
+      "oa": "混合 OA",
+      "review": "Elsevier 官网平均 22.7 周（约 5.2 个月）",
       "link": "https://www.sciencedirect.com/journal/parallel-computing",
       "intro": "并行计算期刊，发表并行系统软件、体系结构与应用实践。"
     },
@@ -1160,10 +1200,26 @@
       "cas2025": {
         "category": "计算机科学",
         "zone": 4,
-        "top": false
+        "top": false,
+        "sub": [
+          {
+            "name": "计算机：硬件",
+            "zone": 4
+          },
+          {
+            "name": "计算机：信息系统",
+            "zone": 4
+          },
+          {
+            "name": "计算机：理论方法",
+            "zone": 4
+          }
+        ]
       },
       "if": 1.4,
       "publisher": "Springer",
+      "oa": "混合 OA",
+      "review": "Springer 官网首次决定中位 20 天",
       "link": "https://link.springer.com/journal/42514",
       "intro": "CCF 高性能计算汇刊，Springer 出版，覆盖高性能计算全领域。"
     }

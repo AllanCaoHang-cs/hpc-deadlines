@@ -106,15 +106,21 @@ export function buildICS(confs, now = new Date()) {
     for (const ed of conf.editions) {
       for (const ev of editionEvents(ed)) {
         if (ev.date <= now || ev.key === "decision_deadline") continue;
+        const sum = `${conf.title} '${String(ed.year).slice(2)} ${ev.label}${ev.comment ? "（" + ev.comment + "）" : ""}`;
         lines.push(
           "BEGIN:VEVENT",
           `UID:${conf.id}-${ed.id}-${ev.key}-${ev.raw.replace(/\s/g, "")}@hpc-deadlines`,
           `DTSTAMP:${stamp(now)}`,
           `DTSTART:${stamp(ev.date)}`,
           `DTEND:${stamp(new Date(ev.date.getTime() + 3600000))}`,
-          `SUMMARY:${icsEsc(`${conf.title} '${String(ed.year).slice(2)} ${ev.label}${ev.comment ? "（" + ev.comment + "）" : ""}`)}`,
+          `SUMMARY:${icsEsc(sum)}`,
           `DESCRIPTION:${icsEsc(`AoE ${ev.raw} / 北京时间 ${beijingString(ev.date)}\n${conf.description}`)}`,
           ...(ed.link ? [`URL:${ed.link}`] : []),
+          "BEGIN:VALARM",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:${icsEsc(`${sum}（明日截止）`)}`,
+          "TRIGGER:-P1D",
+          "END:VALARM",
           "END:VEVENT"
         );
       }

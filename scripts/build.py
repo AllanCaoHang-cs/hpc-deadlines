@@ -153,7 +153,9 @@ def build_ics(data):
                     uid = f"{c['id']}-{ed['id']}-{key}-{t[key].replace(' ', '')}@hpc-deadlines"
                     lines += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}",
                               f"DTSTART:{dt.strftime('%Y%m%dT%H%M%SZ')}", f"DTEND:{end.strftime('%Y%m%dT%H%M%SZ')}",
-                              f"SUMMARY:{summary}", f"DESCRIPTION:{c['description']}", "END:VEVENT"]
+                              f"SUMMARY:{summary}", f"DESCRIPTION:{c['description']}",
+                              "BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{summary}（明日截止）",
+                              "TRIGGER:-P1D", "END:VALARM", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(fold_ics_line(line) for line in lines)
 

@@ -14,52 +14,92 @@ conferences:
   - {id: ispa, title: ISPA, ccf: C, star: false, upstream: conference/DS/ispa.yml}
   - {id: ica3pp, title: ICA3PP, ccf: C, star: true, upstream: conference/DS/ica3pp.yml}
 
-# 期刊：滚动投稿无固定截稿日。cas2025 = 中科院期刊分区表 2025 年 3 月升级版（大类），已逐刊核实
+# 期刊：滚动投稿无固定截稿日。cas2025 = 中科院期刊分区表 2025 年 3 月升级版，已逐刊核实
+# sub: 小类分区（最高区）；oa: 出版模式；review: 公开审稿周期参考（标注口径）
 journals:
   - id: tpds
     title: TPDS
     description: IEEE Transactions on Parallel and Distributed Systems
     ccf: A
     star: true
-    cas2025: {category: 计算机科学, zone: 2, top: true}
+    cas2025:
+      category: 计算机科学
+      zone: 2
+      top: true
+      sub:
+        - {name: 计算机：理论方法, zone: 1}
+        - {name: 工程：电子与电气, zone: 2}
     if: 5.9
     publisher: IEEE
+    oa: 混合 OA
+    review: 网友经验平均约 7.5 个月（录用率约 25%）
     link: https://www.computer.org/csdl/journal/td
   - id: taco
     title: TACO
     description: ACM Transactions on Architecture and Code Optimization
     ccf: A
     star: false
-    cas2025: {category: 计算机科学, zone: 3, top: false}
+    cas2025:
+      category: 计算机科学
+      zone: 3
+      top: false
+      sub:
+        - {name: 计算机：硬件, zone: 3}
+        - {name: 计算机：理论方法, zone: 3}
     if: 2.9
     publisher: ACM
+    oa: 100% OA（ACM Open）
+    review: 官方首轮平均 47 天（录用总周期约 6 个月）
     link: https://dl.acm.org/journal/taco
   - id: jpdc
     title: JPDC
     description: Journal of Parallel and Distributed Computing
     ccf: B
     star: true
-    cas2025: {category: 计算机科学, zone: 3, top: false}
+    cas2025:
+      category: 计算机科学
+      zone: 3
+      top: false
+      sub:
+        - {name: 计算机：理论方法, zone: 3}
     if: 3.4
     publisher: Elsevier
+    oa: 混合 OA
+    review: Elsevier 官网平均 24.7 周（约 5.7 个月）
     link: https://www.sciencedirect.com/journal/journal-of-parallel-and-distributed-computing
   - id: parco
     title: Parallel Computing
     description: Parallel Computing
     ccf: B
     star: false
-    cas2025: {category: 计算机科学, zone: 3, top: false}
+    cas2025:
+      category: 计算机科学
+      zone: 3
+      top: false
+      sub:
+        - {name: 计算机：理论方法, zone: 3}
     if: 1.1
     publisher: Elsevier
+    oa: 混合 OA
+    review: Elsevier 官网平均 22.7 周（约 5.2 个月）
     link: https://www.sciencedirect.com/journal/parallel-computing
   - id: thpc
     title: THPC
     description: CCF Transactions on High Performance Computing
     ccf: C
     star: true
-    cas2025: {category: 计算机科学, zone: 4, top: false}
+    cas2025:
+      category: 计算机科学
+      zone: 4
+      top: false
+      sub:
+        - {name: 计算机：硬件, zone: 4}
+        - {name: 计算机：信息系统, zone: 4}
+        - {name: 计算机：理论方法, zone: 4}
     if: 1.4
     publisher: Springer
+    oa: 混合 OA
+    review: Springer 官网首次决定中位 20 天
     link: https://link.springer.com/journal/42514
 # 刊物简介（卡片详情弹窗展示）
 intros:

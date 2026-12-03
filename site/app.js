@@ -81,6 +81,12 @@ const PHASE_CLASS = { abstract_deadline: "submit", deadline: "submit", rebuttal_
 function phaseBadge(conf, now) { const ph = confPhase(conf, now); return `<span class="phase phase--${PHASE_CLASS[ph.key]}">${ph.label}</span>`; }
 
 // ---------- 会议卡片 ----------
+function confEstimateLine(conf) {
+  const est = estimateNext(conf);
+  if (!est) return "";
+  const ab = est.abstract ? `摘要约 ${beijingString(est.abstract).slice(0, 10)} · ` : "";
+  return `<p class="est-inline"><span class="est-tag">预估</span><span>'${String(est.year).slice(2)} ${ab}全文约 ${beijingString(est.deadline).slice(0, 10)}（往届推算）</span></p>`;
+}
 function confCard(conf, next, now, wide) {
   const ed = next ? next.edition : latestEdition(conf);
   const events = cardEvents(ed).slice(0, 3);
@@ -88,8 +94,8 @@ function confCard(conf, next, now, wide) {
   const ms = next ? next.event.date - now : 0;
   const live = next && ms <= 5 * 86400000; // ≤5 天转为秒级动态
   const count = next
-    ? `<div class="countdown countdown--${urgency(ms)}"><span class="countdown__num mono" ${live ? `data-countdown="${next.event.date.toISOString()}">${fmtCountdown(ms)}` : `data-countdown-hour="${next.event.date.toISOString()}">${fmtHour(ms)}`}</span><span class="countdown__label">距${next.event.label}</span></div>`
-    : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span></div>`;
+    ? `<div class="countdown countdown--${urgency(ms)}"><span class="countdown__num mono" ${live ? `data-countdown="${next.event.date.toISOString()}"` : `data-countdown-hour="${next.event.date.toISOString()}"`}>${live ? fmtCountdown(ms) : fmtHour(ms)}</span><span class="countdown__label">距${next.event.label}</span></div>`
+    : `<div class="countdown countdown--past"><span class="countdown__num">本届已截稿</span><span class="countdown__label">数据中最近一届 ${year}</span>${confEstimateLine(conf)}</div>`;
   const link = ed.link ? `<a class="conf-link" href="${esc(ed.link)}" target="_blank" rel="noopener" aria-label="${esc(conf.title)} 官网" title="官网">${LINK_ICON}</a>` : "";
   const when = `<div class="conf-when"><span class="conf-when__date" title="${esc(ed.date)}">${CAL_ICON}${esc(fmtConfDateCN(ed.date))}</span>${ed.place ? `<span class="conf-when__place">${PIN_ICON}${esc(ed.place)}</span>` : ""}</div>`;
   return `<article class="card conf-card ${wide ? "span-6" : "span-4"}" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
@@ -112,11 +118,14 @@ function sortRows(rows) {
   else if (state.sort === "name") r.sort((a, b) => a.conf.title.localeCompare(b.conf.title));
   return r;
 }
-function renderConfs() {
-  const now = new Date();
+function currentConfRows(now = new Date()) {
   let rows = filterConfs(state.data.conferences, state, now);
   if (state.favOnly) rows = rows.filter((r) => isFav(r.conf.id));
-  rows = sortRows(rows);
+  return sortRows(rows);
+}
+function renderConfs() {
+  const now = new Date();
+  const rows = currentConfRows(now);
   $("#conf-grid").innerHTML = rows.length
     ? rows.map(({ conf, next }, i) => confCard(conf, next, now, i >= 9 && rows.length === 11)).join("")
     : '<p class="empty-note">没有符合条件的会议。</p>';
@@ -131,6 +140,18 @@ function sortedJournals() {
   else if (state.jsort === "name") js.sort((a, b) => a.title.localeCompare(b.title));
   return js;
 }
+function journalSubHtml(j) {
+  const subs = j.cas2025.sub || [];
+  if (!subs.length) return "";
+  return `<p class="journal-sub">小类：${subs.map((s) => `${esc(s.name)} ${s.zone}区`).join(" · ")}</p>`;
+}
+function journalExtraLine(j) {
+  const parts = [`IF ${j.if}`, esc(j.publisher)];
+  if (j.oa) parts.push(esc(j.oa));
+  if (j.review) parts.push(esc(j.review));
+  else parts.push("滚动投稿，无固定截稿日");
+  return parts.join(" · ");
+}
 function renderJournals() {
   $("#journal-grid").innerHTML = sortedJournals().map((j, i) => `
     <article class="card journal-card ${i >= 3 ? "span-6" : "span-4"}" data-journal="${j.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(j.title)} 详情">
@@ -138,7 +159,8 @@ function renderJournals() {
       <div class="conf-card__head conf-card__head--row"><h3>${esc(j.title)}</h3>${starEl(j.star)}<span class="conf-card__icons">${favBtn(j.id)}<a class="conf-link" href="${esc(j.link)}" target="_blank" rel="noopener" aria-label="${esc(j.title)} 官网" title="官网">${LINK_ICON}</a></span></div>
       <p class="conf-card__desc">${esc(j.description)}</p>
       <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
-      <p class="journal-meta">IF ${j.if} · ${esc(j.publisher)} · 滚动投稿，无固定截稿日</p>
+      ${journalSubHtml(j)}
+      <p class="journal-meta">${journalExtraLine(j)}</p>
     </article>`).join("");
 }
 
@@ -204,7 +226,8 @@ function openJournal(id) {
     <p class="modal-desc">${esc(j.description)}</p>
     ${introHtml}
     <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
-    <p class="modal-meta">IF ${j.if} · ${esc(j.publisher)} · 滚动投稿，无固定截稿日</p>
+    ${journalSubHtml(j)}
+    <p class="modal-meta">${journalExtraLine(j)} · 滚动投稿，无固定截稿日</p>
     <div class="modal-actions"><a class="btn btn--secondary" href="${esc(j.link)}" target="_blank" rel="noopener">期刊官网</a></div>`;
   const dlg = $("#conf-dialog");
   dlg.showModal();
@@ -214,6 +237,15 @@ function openJournal(id) {
 // ---------- CCF 目录 ----------
 let catalog = null;
 const catState = { q: "", rank: [], type: "all", domain: "1" };
+function rosterMatch(it, type) {
+  if (!state.data) return null;
+  const norm = (s) => String(s || "").trim().toLowerCase();
+  const ab = norm(it.abbr), fn = norm(it.full_name);
+  if (type === "conferences") {
+    return state.data.conferences.find((c) => norm(c.title) === ab || norm(c.description) === fn) || null;
+  }
+  return state.data.journals.find((j) => norm(j.title) === ab || norm(j.description) === fn) || null;
+}
 function renderCatalog() {
   if (!catalog) return;
   const q = catState.q.toLowerCase();
@@ -234,7 +266,11 @@ function renderCatalog() {
     for (const g of groups) {
       html += `<div class="cat-group"><p class="cat-group__label"><span class="badge badge--${g.rank.toLowerCase()}"><i aria-hidden="true"></i>CCF ${g.rank}</span> ${g.type === "journals" ? "期刊" : "会议"} · ${g.items.length} 个</p><table class="cat-table"><thead><tr><th>简称</th><th>全称</th><th>出版社</th><th></th></tr></thead><tbody>`;
       for (const it of g.items) {
-        html += `<tr><td class="cat-abbr">${esc(it.abbr || "—")}</td><td class="cat-full">${esc(it.full_name)}</td><td class="cat-pub">${esc(it.publisher || "")}</td><td class="cat-link">${it.url ? `<a class="conf-link" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="链接">${LINK_ICON}</a>` : ""}</td></tr>`;
+        const hit = rosterMatch(it, g.type);
+        const rosterBtn = hit
+          ? `<button class="cat-roster" type="button" data-roster-type="${g.type}" data-roster-id="${hit.id}" title="查看组内清单详情">组内已收</button>`
+          : "";
+        html += `<tr><td class="cat-abbr">${esc(it.abbr || "—")}${rosterBtn}</td><td class="cat-full">${esc(it.full_name)}</td><td class="cat-pub">${esc(it.publisher || "")}</td><td class="cat-link">${it.url ? `<a class="conf-link" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="链接">${LINK_ICON}</a>` : ""}</td></tr>`;
       }
       html += `</tbody></table></div>`;
     }
@@ -327,7 +363,16 @@ function bindFilters() {
   $("#journal-grid").addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-journal]")) { e.preventDefault(); openJournal(e.target.dataset.journal); }
   });
-  $("#export-ics").addEventListener("click", () => downloadICS(buildICS(state.data.conferences), "hpc-deadlines.ics"));
+  $("#export-ics").addEventListener("click", () => {
+    const list = currentConfRows().map((r) => r.conf);
+    downloadICS(buildICS(list.length ? list : state.data.conferences), "hpc-deadlines.ics");
+  });
+  $("#catalog-body").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-roster-id]");
+    if (!btn) return;
+    if (btn.dataset.rosterType === "conferences") openConf(btn.dataset.rosterId);
+    else openJournal(btn.dataset.rosterId);
+  });
   $("#head-nearest").addEventListener("click", (e) => { const it = e.target.closest("[data-conf]"); if (it) openConf(it.dataset.conf); });
   // 目录筛选
   $("#cat-search").addEventListener("input", (e) => { catState.q = e.target.value; renderCatalog(); });

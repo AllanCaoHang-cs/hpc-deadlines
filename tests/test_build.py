@@ -23,11 +23,15 @@ class TestRoster(unittest.TestCase):
         import build
         venues = build.load_yaml(ROOT / "data/venues.yml")
         cas = {j["id"]: j["cas2025"] for j in venues["journals"]}
-        self.assertEqual(cas["tpds"], {"category": "计算机科学", "zone": 2, "top": True})
-        self.assertEqual(cas["taco"], {"category": "计算机科学", "zone": 3, "top": False})
-        self.assertEqual(cas["jpdc"], {"category": "计算机科学", "zone": 3, "top": False})
-        self.assertEqual(cas["parco"], {"category": "计算机科学", "zone": 3, "top": False})
-        self.assertEqual(cas["thpc"], {"category": "计算机科学", "zone": 4, "top": False})
+        self.assertEqual((cas["tpds"]["category"], cas["tpds"]["zone"], cas["tpds"]["top"]), ("计算机科学", 2, True))
+        self.assertEqual((cas["taco"]["category"], cas["taco"]["zone"], cas["taco"]["top"]), ("计算机科学", 3, False))
+        self.assertEqual((cas["jpdc"]["category"], cas["jpdc"]["zone"], cas["jpdc"]["top"]), ("计算机科学", 3, False))
+        self.assertEqual((cas["parco"]["category"], cas["parco"]["zone"], cas["parco"]["top"]), ("计算机科学", 3, False))
+        self.assertEqual((cas["thpc"]["category"], cas["thpc"]["zone"], cas["thpc"]["top"]), ("计算机科学", 4, False))
+        for j in venues["journals"]:
+            self.assertTrue(j["cas2025"].get("sub"))
+            self.assertTrue(j.get("oa"))
+            self.assertTrue(j.get("review"))
 
 
 class TestSync(unittest.TestCase):
@@ -102,6 +106,8 @@ class TestBuildOutput(unittest.TestCase):
         out = json.loads((ROOT / "site/data.json").read_text())
         self.assertEqual(len(out["conferences"]), 11)
         ics_text = (ROOT / "site/hpc-deadlines.ics").read_bytes().decode("utf-8")
+        self.assertIn("BEGIN:VALARM", ics_text)
+        self.assertIn("TRIGGER:-P1D", ics_text)
         for line in ics_text.split("\r\n"):
             self.assertLessEqual(len(line.encode("utf-8")), 75)
 
