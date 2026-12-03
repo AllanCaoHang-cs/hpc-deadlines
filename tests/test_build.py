@@ -101,6 +101,9 @@ class TestBuildOutput(unittest.TestCase):
         self.assertTrue(any(t.get("deadline") == "2026-12-07 23:59:59" for t in e27["timeline"]))
         out = json.loads((ROOT / "site/data.json").read_text())
         self.assertEqual(len(out["conferences"]), 11)
+        ics_text = (ROOT / "site/hpc-deadlines.ics").read_bytes().decode("utf-8")
+        for line in ics_text.split("\r\n"):
+            self.assertLessEqual(len(line.encode("utf-8")), 75)
 
 
 if __name__ == "__main__":

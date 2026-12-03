@@ -110,8 +110,25 @@ def build(root=ROOT):
     if catalog_src.exists():
         (root / "site/catalog.json").write_text(catalog_src.read_text())
     # 可订阅日历（全部未来截稿，苹果/安卓/webcal 通用）
-    (root / "site/hpc-deadlines.ics").write_text(build_ics(data))
+    (root / "site/hpc-deadlines.ics").write_bytes(build_ics(data).encode("utf-8"))
     return data
+
+
+def fold_ics_line(line, limit=75):
+    if len(line.encode("utf-8")) <= limit:
+        return line
+    out, cur, size = [], [], 0
+    for ch in line:
+        w = len(ch.encode("utf-8"))
+        if size + w > limit and cur:
+            out.append("".join(cur))
+            cur, size = [" ", ch], 1 + w
+        else:
+            cur.append(ch)
+            size += w
+    if cur:
+        out.append("".join(cur))
+    return "\r\n".join(out)
 
 
 def build_ics(data):
@@ -138,7 +155,7 @@ def build_ics(data):
                               f"DTSTART:{dt.strftime('%Y%m%dT%H%M%SZ')}", f"DTEND:{end.strftime('%Y%m%dT%H%M%SZ')}",
                               f"SUMMARY:{summary}", f"DESCRIPTION:{c['description']}", "END:VEVENT"]
     lines.append("END:VCALENDAR")
-    return "\r\n".join(lines)
+    return "\r\n".join(fold_ics_line(line) for line in lines)
 
 
 if __name__ == "__main__":

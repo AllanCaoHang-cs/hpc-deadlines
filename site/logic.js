@@ -79,6 +79,26 @@ export function latestEdition(conf) {
 
 const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
+export function foldICSLine(line, limit = 75) {
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= limit) return line;
+  const out = [];
+  let cur = "", bytes = 0;
+  for (const ch of line) {
+    const w = enc.encode(ch).length;
+    if (bytes + w > limit && cur) {
+      out.push(cur);
+      cur = " " + ch;
+      bytes = 1 + w;
+    } else {
+      cur += ch;
+      bytes += w;
+    }
+  }
+  if (cur) out.push(cur);
+  return out.join("\r\n");
+}
+
 export function buildICS(confs, now = new Date()) {
   const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hpc-deadlines//HPC Group//CN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:HPC 小组投稿日历"];
@@ -94,14 +114,14 @@ export function buildICS(confs, now = new Date()) {
           `DTEND:${stamp(new Date(ev.date.getTime() + 3600000))}`,
           `SUMMARY:${icsEsc(`${conf.title} '${String(ed.year).slice(2)} ${ev.label}${ev.comment ? "（" + ev.comment + "）" : ""}`)}`,
           `DESCRIPTION:${icsEsc(`AoE ${ev.raw} / 北京时间 ${beijingString(ev.date)}\n${conf.description}`)}`,
-          `URL:${ed.link}`,
+          ...(ed.link ? [`URL:${ed.link}`] : []),
           "END:VEVENT"
         );
       }
     }
   }
   lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
+  return lines.map((l) => foldICSLine(l)).join("\r\n");
 }
 
 // 倒计时紧迫度分级（参考 ccf-deadlines：<3 紧急 / <7 警告 / <30 关注）

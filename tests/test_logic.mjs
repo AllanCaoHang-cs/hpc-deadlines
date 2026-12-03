@@ -35,8 +35,11 @@ const ics = buildICS([conf], now);
 assert.ok(ics.includes("BEGIN:VCALENDAR"));
 assert.ok(ics.includes("DTSTART:20261202T115959Z")); // 摘要 12-01 AoE
 assert.ok(ics.includes("DTSTART:20261208T115959Z")); // 全文 12-07 AoE
-assert.ok(ics.includes("SUMMARY:ICS '27 摘要截稿"));
+assert.ok(ics.replace(/\r\n /g, "").includes("SUMMARY:ICS '27 摘要截稿"));
 assert.ok(!ics.includes("X '20")); // 已过期不进日历
+for (const line of ics.split("\r\n")) {
+  assert.ok(Buffer.byteLength(line, "utf8") <= 75, `ICS line over 75 octets: ${line}`);
+}
 
 // 紧迫度分级
 assert.equal(urgency(2 * 86400000), "urgent");

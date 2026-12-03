@@ -24,7 +24,6 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="assets/moments/letters-assemble/moment.css">
 <style>
 :root {
   --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
@@ -42,15 +41,10 @@
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 </head>
 <body>
 <!-- type: software · palette graphite-safety-orange · type geist · buttons solid
-     工具站布局：紧凑页头 → 会议截稿网格（首屏直达）→ 期刊亮带 → 数据说明 → footer
-     moments: letters-assemble in #note -->
+     工具站布局：紧凑页头 → 会议截稿网格（首屏直达）→ 期刊 → 目录 → 说明 → footer -->
 
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -86,13 +80,14 @@
           <div class="pills" id="head-pills"></div>
           <p class="page-head__meta" id="sync-line">数据来源 ccf-deadlines（MIT）</p>
         </div>
-        <div class="head-nearest" id="head-nearest" aria-live="polite"></div>
+        <div class="head-nearest" id="head-nearest"></div>
       </div>
     </div>
   </header>
 
-  <section class="section section--util" id="conferences" data-view-panel="conferences" aria-label="会议截稿">
+  <section class="section section--util" id="conferences" data-view-panel="conferences" aria-labelledby="conf-h">
     <div class="wrap">
+      <h2 class="sr-only" id="conf-h">会议截稿</h2>
       <div class="filter-bar" role="group" aria-label="筛选会议">
         <div class="search-field">
           <label class="t-label" for="conf-search">搜索</label>
@@ -123,8 +118,9 @@
     </div>
   </section>
 
-  <section class="section section--util" id="journals" data-view-panel="journals" hidden aria-label="期刊">
+  <section class="section section--util" id="journals" data-view-panel="journals" hidden aria-labelledby="journal-h">
     <div class="wrap">
+      <h2 class="sr-only" id="journal-h">期刊清单</h2>
       <div class="filter-bar">
         <label class="sort-field"><span class="t-label">排序</span>
           <select id="journal-sort">
@@ -169,10 +165,10 @@
     </div>
   </section>
 
-  <section class="section section--util" id="note" data-view-panel="note" data-moment="letters-assemble" hidden aria-labelledby="note-h">
+  <section class="section section--util" id="note" data-view-panel="note" hidden aria-labelledby="note-h">
     <div class="wrap">
-      <h2 class="mo-la__type" id="note-h">截稿以官网 CFP 为准</h2>
-      <p class="mo-la__sub">本站数据每周一、周四同步自 ccf-deadlines，可能滞后于会议官网；投稿前请核对当年 CFP。</p>
+      <h2 class="note-title" id="note-h">截稿以官网 CFP 为准</h2>
+      <p class="note-sub">本站数据每周一、周四同步自 ccf-deadlines，可能滞后于会议官网；投稿前请核对当年 CFP。</p>
       <ul class="rows note-facts">
         <li><span class="rows__name">数据来源</span><span class="rows__value">ccf-deadlines（MIT 开源，社区维护）</span></li>
         <li><span class="rows__name">同步频率</span><span class="rows__value">每周一、周四 08:00（北京时间）</span></li>
@@ -182,9 +178,9 @@
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing" id="contact" aria-label="页脚">
   <div class="wrap">
-    <div class="closing__cta close--word">
+    <div class="closing__cta close--word" hidden>
       <div class="section-head--split">
         <div><h2 id="close-h">查看最近截稿</h2><p class="t-lead">11 个会议按截稿日排序，期刊分区随查。</p></div>
         <a class="btn btn--primary" href="#conferences" data-view="conferences">查看截稿倒计时<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
