@@ -1,6 +1,6 @@
-import { beijingString, editionEvents, nextDeadline, filterConfs, latestEdition, buildICS, urgency, confPhase, estimateNext, buildICSForConf, parseConfStart, fmtConfDateCN } from "./logic.js";
+import { beijingString, editionEvents, nextDeadline, filterConfs, latestEdition, buildICS, urgency, confPhase, estimateNext, buildICSForConf, parseConfStart, fmtConfDateCN, timelinePoints } from "./logic.js";
 
-const state = { data: null, ccf: [], starOnly: false, upcomingOnly: false, favOnly: false, query: "", sort: "time", jsort: "rank" };
+const state = { data: null, ccf: [], starOnly: false, upcomingOnly: false, favOnly: false, query: "", sort: "time", jsort: "rank", confView: "cards" };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -123,12 +123,74 @@ function currentConfRows(now = new Date()) {
   if (state.favOnly) rows = rows.filter((r) => isFav(r.conf.id));
   return sortRows(rows);
 }
+function renderTimeline(rows, now) {
+  const board = $("#conf-timeline");
+  if (!rows.length) {
+    board.innerHTML = '<p class="empty-note">没有符合条件的会议。</p>';
+    return;
+  }
+  const base = timelinePoints(rows[0].conf, now);
+  const months = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(Date.UTC(base.start.getUTCFullYear(), base.start.getUTCMonth() + i, 1));
+    const m = d.getUTCMonth() + 1;
+    const yr = m === 1 ? `'${String(d.getUTCFullYear()).slice(2)} ` : "";
+    months.push(`${yr}${m}月`);
+  }
+  const rowsHtml = rows.map(({ conf, next }) => {
+    const ed = next ? next.edition : latestEdition(conf);
+    const tl = timelinePoints(conf, now);
+    const yr = `'${String(ed.year).slice(2)}`;
+    // 同轨相邻胶囊自动错行防压字
+    const laneEnds = [];
+    const laid = tl.points.map((p) => {
+      const estW = Math.max(11, p.label.length * 1.45 + 3);
+      const center = p.pct;
+      const leftEdge = Math.max(0, center - (center / 100) * estW);
+      let lane = laneEnds.findIndex((end) => leftEdge >= end + 1.2);
+      if (lane === -1) { lane = laneEnds.length; laneEnds.push(0); }
+      laneEnds[lane] = leftEdge + estW;
+      return { ...p, lane };
+    });
+    const lanes = Math.max(1, laneEnds.length);
+    const pills = laid.map((p) => `<span class="tl-pill tl-pill--${p.kind}" style="left:${p.pct.toFixed(2)}%;--p:${p.pct.toFixed(2)};--lane:${p.lane}" title="${esc(p.title)}">${esc(p.label)}</span>`).join("");
+    const gridLines = months.map((_, idx) => idx ? `<span class="tl-tick" style="left:${(idx * 100 / 12).toFixed(2)}%"></span>` : "").join("");
+    const mobPills = laid.length
+      ? laid.map((p) => `<span class="tl-mobpill tl-pill--${p.kind}">${esc(p.label)}</span>`).join("")
+      : '<span class="tl-empty">未来 12 个月暂无已公布节点</span>';
+    return `<div class="tl-row" data-conf="${conf.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看 ${esc(conf.title)} 详情">
+      <div class="tl-name"><span class="badge badge--${conf.ccf.toLowerCase()}"><i aria-hidden="true"></i>${conf.ccf}</span><span class="tl-title">${esc(conf.title)} <span class="year">${yr}</span></span>${starEl(conf.star)}</div>
+      <div class="tl-track" style="--lanes:${lanes}">${gridLines}<span class="tl-now" style="left:${tl.nowPct.toFixed(2)}%" title="今天"></span>${pills}</div>
+      <div class="tl-mob">${mobPills}</div>
+    </div>`;
+  }).join("");
+
+  board.innerHTML = `<div class="tl-head">
+      <div class="tl-legend">
+        <span class="tl-leg"><i class="tl-dot tl-pill--submit"></i>提交</span>
+        <span class="tl-leg"><i class="tl-dot tl-pill--rebuttal"></i>Rebuttal</span>
+        <span class="tl-leg"><i class="tl-dot tl-pill--notice"></i>通知</span>
+        <span class="tl-leg"><i class="tl-dot tl-pill--conf"></i>开会</span>
+        <span class="tl-leg"><i class="tl-dot tl-pill--est"></i>往届预估</span>
+      </div>
+    </div>
+    <div class="tl-months"><span class="tl-months__cap">会议（未来 12 个月）</span>${months.map((m) => `<span>${m}</span>`).join("")}</div>
+    <div class="tl-rows">${rowsHtml}</div>`;
+}
+
 function renderConfs() {
   const now = new Date();
   const rows = currentConfRows(now);
-  $("#conf-grid").innerHTML = rows.length
-    ? rows.map(({ conf, next }, i) => confCard(conf, next, now, i >= 9 && rows.length === 11)).join("")
-    : '<p class="empty-note">没有符合条件的会议。</p>';
+  const isTL = state.confView === "timeline";
+  $("#conf-grid").hidden = isTL;
+  $("#conf-timeline").hidden = !isTL;
+  if (isTL) {
+    renderTimeline(rows, now);
+  } else {
+    $("#conf-grid").innerHTML = rows.length
+      ? rows.map(({ conf, next }, i) => confCard(conf, next, now, i >= 9 && rows.length === 11)).join("")
+      : '<p class="empty-note">没有符合条件的会议。</p>';
+  }
 }
 
 // ---------- 期刊卡片 ----------
@@ -344,6 +406,22 @@ function bindFilters() {
   bindToggle("#fav-toggle", "favOnly");
   $("#conf-search").addEventListener("input", (e) => { state.query = e.target.value; renderConfs(); });
   $("#conf-sort").addEventListener("change", (e) => { state.sort = e.target.value; renderConfs(); });
+  document.querySelectorAll("[data-conf-view]").forEach((btn) => btn.addEventListener("click", () => {
+    state.confView = btn.dataset.confView;
+    document.querySelectorAll("[data-conf-view]").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    renderConfs();
+  }));
+  $("#conf-timeline").addEventListener("click", (e) => {
+    const row = e.target.closest("[data-conf]");
+    if (row) openConf(row.dataset.conf);
+  });
+  $("#conf-timeline").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-conf]")) { e.preventDefault(); openConf(e.target.dataset.conf); }
+  });
   $("#journal-sort").addEventListener("change", (e) => { state.jsort = e.target.value; renderJournals(); });
   $("#conf-grid").addEventListener("click", (e) => {
     const fav = e.target.closest("[data-fav]"); if (fav) { toggleFav(fav.dataset.fav); renderConfs(); return; }

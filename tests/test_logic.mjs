@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf, fmtConfDateCN } from "../site/logic.js";
+import { tzOffsetMinutes, deadlineToUTC, beijingString, nextDeadline, filterConfs, buildICS, urgency, parseConfStart, confPhase, estimateNext, buildICSForConf, fmtConfDateCN, timelinePoints } from "../site/logic.js";
 
 // 时区换算：AoE 截止 = 北京次日 19:59
 const d = deadlineToUTC("2026-12-07 23:59:59", "AoE");
@@ -80,5 +80,13 @@ assert.equal(fmtConfDateCN("June 5-8, 2027"), "2027年6月5–8日");
 assert.equal(fmtConfDateCN("June 5 - June 11, 2027"), "2027年6月5–11日");
 assert.equal(fmtConfDateCN("October 29 - November 2, 2026"), "2026年10月29日–11月2日");
 assert.equal(fmtConfDateCN("Mar 20-24, 2027"), "2027年3月20–24日");
+
+// 时间轴节点：含未来确认节点 & 已截稿往届预估
+const tlFuture = timelinePoints(conf, now);
+assert.equal(tlFuture.points.length, 3); // 摘要、全文、开会
+assert.equal(tlFuture.points[0].est, false);
+const tlPast = timelinePoints(dormant, new Date("2026-12-01T04:00:00Z"));
+assert.equal(tlPast.points.length, 1);
+assert.equal(tlPast.points[0].est, true);
 
 console.log("LOGIC-OK");

@@ -110,12 +110,17 @@
             <option value="name">按名称</option>
           </select>
         </label>
+        <div class="view-seg" role="group" aria-label="会议视图">
+          <button class="view-seg__btn is-on" type="button" data-conf-view="cards" aria-pressed="true">卡片</button>
+          <button class="view-seg__btn" type="button" data-conf-view="timeline" aria-pressed="false">时间轴</button>
+        </div>
         <button class="btn btn--secondary" type="button" id="export-ics" title="导出当前筛选结果（含提前 1 天提醒）">导出筛选 .ics</button>
         <a class="btn btn--secondary" id="sub-ics" href="webcal://allancaohang-cs.github.io/hpc-deadlines/hpc-deadlines.ics" title="苹果日历等客户端自动订阅全量未来截稿">一键订阅日历</a>
       </div>
       <div class="grid conf-grid" id="conf-grid" data-visual>
         <noscript><p>启用 JavaScript 以查看截稿数据。</p></noscript>
       </div>
+      <div class="tl-board" id="conf-timeline" hidden></div>
     </div>
   </section>
 

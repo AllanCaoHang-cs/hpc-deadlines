@@ -218,3 +218,52 @@ export function estimateNext(conf) {
 export function buildICSForConf(conf, now = new Date()) {
   return buildICS([conf], now);
 }
+
+// 未来 12 个月时间轴节点（含已证实未来节点，无未来截稿则补往届预估）
+export function timelinePoints(conf, now = new Date()) {
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const end = new Date(Date.UTC(now.getUTCFullYear() + 1, now.getUTCMonth(), 1));
+  const span = end - start;
+  const pct = (d) => Math.max(0, Math.min(100, ((d - start) / span) * 100));
+  const shortD = (d) => {
+    const bj = beijingString(d);
+    return `${Number(bj.slice(5, 7))}/${Number(bj.slice(8, 10))}`;
+  };
+  const kindMap = {
+    abstract_deadline: { kind: "submit", text: "摘要" },
+    deadline: { kind: "submit", text: "全文" },
+    rebuttal_deadline: { kind: "rebuttal", text: "Rebuttal" },
+    decision_deadline: { kind: "notice", text: "通知" },
+    conference: { kind: "conf", text: "开会" },
+  };
+
+  const pts = [];
+  let hasFutureDeadline = false;
+  for (const ed of conf.editions) {
+    for (const ev of editionEvents(ed)) {
+      if (ev.date > now && ev.date < end) {
+        if (ev.key !== "decision_deadline") hasFutureDeadline = true;
+        const m = kindMap[ev.key];
+        pts.push({ date: ev.date, pct: pct(ev.date), kind: m.kind, est: false, label: `${shortD(ev.date)} ${m.text}`, title: `${m.text} ${beijingString(ev.date)}` });
+      }
+    }
+    const cs = parseConfStart(ed.date);
+    if (cs && cs > now && cs < end) {
+      pts.push({ date: cs, pct: pct(cs), kind: "conf", est: false, label: `${shortD(cs)} 开会`, title: `开会 ${fmtConfDateCN(ed.date)}` });
+    }
+  }
+  if (!hasFutureDeadline) {
+    const est = estimateNext(conf);
+    if (est) {
+      const estYr = `'${String(est.year).slice(2)} `;
+      if (est.abstract && est.abstract > now && est.abstract < end) {
+        pts.push({ date: est.abstract, pct: pct(est.abstract), kind: "est", est: true, label: `约 ${estYr}${shortD(est.abstract)} 摘要`, title: `往届推算 '${String(est.year).slice(2)} 摘要约 ${beijingString(est.abstract).slice(0, 10)}` });
+      }
+      if (est.deadline > now && est.deadline < end) {
+        pts.push({ date: est.deadline, pct: pct(est.deadline), kind: "est", est: true, label: `约 ${estYr}${shortD(est.deadline)} 全文`, title: `往届推算 '${String(est.year).slice(2)} 全文约 ${beijingString(est.deadline).slice(0, 10)}` });
+      }
+    }
+  }
+  pts.sort((a, b) => a.date - b.date);
+  return { start, end, nowPct: pct(now), points: pts };
+}
