@@ -140,17 +140,16 @@ function sortedJournals() {
   else if (state.jsort === "name") js.sort((a, b) => a.title.localeCompare(b.title));
   return js;
 }
-function journalSubHtml(j) {
+function journalSpecsHtml(j) {
   const subs = j.cas2025.sub || [];
-  if (!subs.length) return "";
-  return `<p class="journal-sub">小类：${subs.map((s) => `${esc(s.name)} ${s.zone}区`).join(" · ")}</p>`;
-}
-function journalExtraLine(j) {
-  const parts = [`IF ${j.if}`, esc(j.publisher)];
-  if (j.oa) parts.push(esc(j.oa));
-  if (j.review) parts.push(esc(j.review));
-  else parts.push("滚动投稿，无固定截稿日");
-  return parts.join(" · ");
+  const subVal = subs.map((s) => `<span class="j-subpill">${esc(s.name)} ${s.zone}区</span>`).join("");
+  const metaVal = `IF ${j.if} · ${esc(j.publisher)}${j.oa ? " · " + esc(j.oa) : ""}`;
+  const revVal = j.review ? esc(j.review) : "滚动投稿，无固定截稿日";
+  return `<ul class="j-specs">
+    ${subs.length ? `<li class="j-spec"><span class="j-spec__k">小类分区</span><span class="j-spec__v">${subVal}</span></li>` : ""}
+    <li class="j-spec"><span class="j-spec__k">指标 / 出版</span><span class="j-spec__v">${metaVal}</span></li>
+    <li class="j-spec"><span class="j-spec__k">审稿参考</span><span class="j-spec__v">${revVal}</span></li>
+  </ul>`;
 }
 function renderJournals() {
   $("#journal-grid").innerHTML = sortedJournals().map((j, i) => `
@@ -159,8 +158,8 @@ function renderJournals() {
       <div class="conf-card__head conf-card__head--row"><h3>${esc(j.title)}</h3>${starEl(j.star)}<span class="conf-card__icons">${favBtn(j.id)}<a class="conf-link" href="${esc(j.link)}" target="_blank" rel="noopener" aria-label="${esc(j.title)} 官网" title="官网">${LINK_ICON}</a></span></div>
       <p class="conf-card__desc">${esc(j.description)}</p>
       <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
-      ${journalSubHtml(j)}
-      <p class="journal-meta">${journalExtraLine(j)}</p>
+      ${journalSpecsHtml(j)}
+      <div class="conf-card__foot"><span class="conf-card__more">详情 →</span></div>
     </article>`).join("");
 }
 
@@ -226,8 +225,7 @@ function openJournal(id) {
     <p class="modal-desc">${esc(j.description)}</p>
     ${introHtml}
     <p class="cas-line"><span class="cas-badge">中科院 2025 · ${esc(j.cas2025.category)} ${j.cas2025.zone}区</span>${j.cas2025.top ? '<span class="top-flag">Top</span>' : ""}</p>
-    ${journalSubHtml(j)}
-    <p class="modal-meta">${journalExtraLine(j)} · 滚动投稿，无固定截稿日</p>
+    ${journalSpecsHtml(j)}
     <div class="modal-actions"><a class="btn btn--secondary" href="${esc(j.link)}" target="_blank" rel="noopener">期刊官网</a></div>`;
   const dlg = $("#conf-dialog");
   dlg.showModal();
