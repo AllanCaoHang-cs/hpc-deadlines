@@ -178,14 +178,6 @@ main > section.section--util > .wrap { height: auto; }
 .bitlab-mark { flex: none; width: 28px; height: auto; }
 .bitlab span { font: var(--display-weight) 19px/1 var(--font-display); letter-spacing: -0.02em; white-space: nowrap; }
 
-/* 非说明页隐藏 .closing__cta，footer 紧凑收起 */
-.closing__cta[hidden] { display: none; }
-footer.closing:has(.closing__cta[hidden]) { height: auto; min-height: 0; padding-block: var(--s-8) var(--s-6); border-top: 1px solid var(--line); }
-footer.closing:has(.closing__cta[hidden]) > .wrap { height: auto; display: block; }
-
-/* kit 的 14.5vw 为短名设计；HPC Deadlines 13 字符需收小以守住右线 */
-.close__word { font-size: clamp(44px, 9.5vw, 140px); line-height: 1.05; }
-
 /* ---------- 响应式 ---------- */
 @media (min-width: 1024px) and (max-width: 1279px) {
   .conf-grid > .conf-card.span-4,

@@ -352,8 +352,6 @@ let currentView = null;
 function showView(name, push = false) {
   if (!VIEWS.includes(name)) name = "conferences";
   document.querySelectorAll("[data-view-panel]").forEach((p) => { p.hidden = p.dataset.viewPanel !== name; });
-  const cta = $(".closing__cta");
-  if (cta) cta.hidden = name !== "note";
   document.querySelectorAll(".nav__link[data-view]").forEach((a) => { if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
   if (push && currentView !== name && location.hash !== "#" + name) history.pushState(null, "", "#" + name);
